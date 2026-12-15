@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ include "trade-agent.fullname" . }}-env}
+data:
+{{- range $k, $v := .Values.api.env }}
+  {{ $k }}: {{ $v | quote }}
+{{- end }}
+{{- range $k, $v := .Values.nonSecretEnv }}
+  {{ $k }}: {{ $v | quote }}
+{{- end }}

@@ -234,3 +234,15 @@ trade-agent/
 - [docs/PERF.md](docs/PERF.md) — 压测条件与结果
 - [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — 未实测项、依赖与继续验证命令
 - [docs/openapi.json](docs/openapi.json) — OpenAPI 3 快照
+
+
+---
+
+## v2 生产环境升级（2026-12）
+
+在保留 v1 全部业务规则、v1 API 与 48 条回归测试的基础上增量升级：
+
+- 文档入口：**`release-report.md`（放行评估）**、`docs/STATUS.md`（M0–M6 状态）、`docs/BASELINE.md`（基线审计）、`docs/ARCHITECTURE_V2.md`、`docs/RUNBOOK_V2.md`、`docs/DEPLOYMENT.md`、`docs/TENANT_ONBOARDING.md`、`docs/LIMITATIONS_V2.md`、`docs/openapi.json`。
+- 新增：PostgreSQL 16+pgvector + 38 表 FORCE RLS + 运行角色 `trade_app`（迁移 `0002_v2_prod`/`0003_v2_worker`）；OIDC 授权码+PKCE 会话；Graph 邮箱参考适配器 + 投递状态机（ACCEPTED≠SENT、Sent Items 唯一副本核验、对账不重发）；Celery+Redis 通知 + DB 租约/代次守卫；LangGraph 审批图与检查点；只读 MCP 桥；FTS+pgvector 混合检索；ERP 只读适配器；按租户预算账本；`/api/v2/*` 与 SSE；Next.js 工作台 `apps/web`；Prometheus/OTel/Grafana；Helm chart；CI 与 `scripts/v2_ops.py`（Make 等价）。
+- 本地复现：见 `docs/DEPLOYMENT.md`；测试证据：`docs/reports/test_v1_full.txt`（48 passed）、`docs/reports/test_v2.txt`（22 passed）、`docs/reports/eval_*_report.md`（76/76）、`docs/reports/ui_v2_smoke.json`、`docs/screenshots_v2/`。
+- **当前最高放行级别 G0（本地集成）**；真实服务、预发布与生产放行项见 `release-report.md` 与 `docs/LIMITATIONS_V2.md`。

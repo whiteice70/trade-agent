@@ -160,6 +160,9 @@ def demo_session(request: Request, payload: dict = Body(...)):
         if member is None:
             raise NotFoundError("演示身份未启用", code="DEMO_IDENTITY_DISABLED")
         tenant = db.get(Tenant, member.tenant_id)
+        from ..db import bind_tenant
+
+        bind_tenant(db, tenant.id)  # RLS: audit_events / auth_session writes need the tenant context
         token = secrets.token_urlsafe(32)
         csrf = secrets.token_urlsafe(24)
         sess = AuthSession(token=token, user_id=user.id, tenant_id=tenant.id, csrf_token=csrf,

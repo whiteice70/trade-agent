@@ -1,0 +1,37 @@
+# Staging: same immutable image digests as production, separate DB/Redis/IdP/mailbox, allowlist optional.
+global: {environment: staging}
+api:
+  image: {repository: registry.example.com/trade/trade-agent-api, tag: "", digest: "sha256:REPLACE_WITH_BUILT_DIGEST", pullPolicy: IfNotPresent}
+  replicaCount: 2
+  env:
+    APP_ENV: staging
+    DEMO_ROUTES_ENABLED: "false"
+    AUTH_MODE: oidc
+    DATABASE_URL: postgresql+psycopg://trade_app@staging-db.example.com:5432/trade_staging
+    DATABASE_ADMIN_URL: postgresql+psycopg://postgres@staging-db.example.com:5432/trade_staging
+    BROKER_URL: redis://staging-redis.example.com:6379/1
+    CLOCK_MODE: system
+    MODEL_MODE: replay
+    OUTBOUND_ENABLED: "false"
+    OUTBOUND_MODE: graph
+    REQUIRE_HUMAN_APPROVAL: "true"
+    FOLLOWUP_ANCHOR: sent
+    MAX_EXTERNAL_COST_USD_PER_DAY: "0"
+    ALLOW_EXTERNAL_MODEL: "false"
+    ENABLE_MCP_READONLY: "false"
+    ENABLE_VECTOR_SEARCH: "true"
+    LOG_BODY: "false"
+    TRACE_CONTENT: "false"
+    OIDC_ISSUER: https://idp-staging.example.com
+    OIDC_CLIENT_ID: trade-agent-web-staging
+    OIDC_REDIRECT_URI: https://staging-trade.example.com/auth/oidc/callback
+    OIDC_JIT_PROVISIONING: "false"
+    OIDC_ALLOWED_DOMAINS: example.com
+    GRAPH_MAIL_BASE_URL: https://graph.microsoft.com
+    GRAPH_MAIL_MAILBOX: pilot-mailbox@example.com
+    OUTBOUND_RECIPIENT_ALLOWLIST: qa-test@example.com
+    ERP_BASE_URL: ""
+    OTLP_ENDPOINT: ""
+    COOKIE_SECURE: "true"
+    RELEASE_VERSION: v2.0.0-rc1
+ingress: {enabled: true, host: staging-trade.example.com, tlsSecretName: trade-agent-staging-tls}

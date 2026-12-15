@@ -16,3 +16,9 @@ backups/
 node_modules/
 .mypy_cache/
 .ruff_cache/
+
+# v2 web build and local artifacts
+apps/web/node_modules/
+apps/web/.next/
+apps/web/next-env.d.ts
+artifacts/

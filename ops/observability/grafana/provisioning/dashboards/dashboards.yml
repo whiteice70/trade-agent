@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: trade-desks
+    orgId: 1
+    folder: TradeDesk
+    type: file
+    options: {path: /var/lib/grafana/dashboards}

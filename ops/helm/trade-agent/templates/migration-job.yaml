@@ -1,0 +1,28 @@
+{{- if .Values.migration.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "trade-agent.fullname" . }}-migrate-{{ .Release.Revision }}
+  labels: {app.kubernetes.io/component: migration}
+  annotations: {"helm.sh/hook": pre-install,pre-upgrade, "helm.sh/hook-weight": "-5", "helm.sh/hook-delete-policy": before-hook-creation}
+spec:
+  backoffLimit: {{ .Values.migration.backoffLimit }}
+  template:
+    metadata: {labels: {app.kubernetes.io/component: migration}}
+    spec:
+      serviceAccountName: {{ .Values.global.serviceAccountName }}
+      restartPolicy: Never
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: migrate
+          image: {{ include "trade-agent.image" .Values.api.image }}
+          command: ["python", "-m", "app", "migrate"]
+          envFrom: [{configMapRef: {name: {{ include "trade-agent.fullname" . }}-env}}]
+          env:
+          {{- range $key := .Values.secrets.keys }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: {{ $.Values.secrets.externalSecretRef }}, key: {{ $key }}}}
+          {{- end }}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {cpu: 500m, memory: 512Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+{{- end }}

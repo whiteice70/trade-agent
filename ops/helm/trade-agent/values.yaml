@@ -1,0 +1,52 @@
+global:
+  environment: staging
+  imagePullSecrets: []
+  imageRegistry: ""
+  serviceAccountName: trade-agent
+api:
+  image: {repository: trade-agent-api, tag: v2.0.0, pullPolicy: IfNotPresent}
+  replicaCount: 2
+  port: 8080
+  resources: {requests: {cpu: 200m, memory: 512Mi}, limits: {cpu: "1", memory: 1Gi}}
+  env: {APP_ENV: staging, DEMO_ROUTES_ENABLED: "false", AUTH_MODE: oidc, MODEL_MODE: replay, OUTBOUND_ENABLED: "false", OUTBOUND_MODE: graph, REQUIRE_HUMAN_APPROVAL: "true", FOLLOWUP_ANCHOR: sent, ALLOW_EXTERNAL_MODEL: "false", ENABLE_MCP_READONLY: "false", ENABLE_VECTOR_SEARCH: "true", LOG_BODY: "false", TRACE_CONTENT: "false", METRICS_ENABLED: "true", TRACING_ENABLED: "true", OIDC_JIT_PROVISIONING: "false", OUTBOUND_RECIPIENT_ALLOWLIST: "", COOKIE_SECURE: "true"}
+web:
+  image: {repository: trade-agent-web, tag: v2.0.0, pullPolicy: IfNotPresent}
+  replicaCount: 1
+  port: 3000
+  resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {cpu: 500m, memory: 512Mi}}
+worker:
+  image: {repository: trade-agent-api, tag: v2.0.0, pullPolicy: IfNotPresent}
+  replicaCount: 2
+  queues: inbound,agent,knowledge,dispatch,reconcile
+  concurrency: 4
+  resources: {requests: {cpu: 250m, memory: 512Mi}, limits: {cpu: "1", memory: 1Gi}}
+dispatcher:
+  image: {repository: trade-agent-api, tag: v2.0.0, pullPolicy: IfNotPresent}
+  replicaCount: 1
+  intervalSeconds: 1
+  resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {cpu: 250m, memory: 256Mi}}
+migration:
+  enabled: true
+  backoffLimit: 2
+secrets:
+  externalSecretRef: trade-agent-secrets   # created by your secret manager/External Secrets; never put real values here
+  keys: [DATABASE_URL, DATABASE_ADMIN_URL, BROKER_URL, OIDC_CLIENT_SECRET, CURSOR_ENCRYPTION_KEY, MCP_TENANT_TOKEN_SECRET, GRAPH_MAIL_TOKEN, ERP_TOKEN]
+nonSecretEnv:
+  OIDC_ISSUER: https://idp.example.com
+  OIDC_CLIENT_ID: trade-agent-web
+  OIDC_REDIRECT_URI: https://trade.example.com/auth/oidc/callback
+  GRAPH_MAIL_BASE_URL: https://graph.microsoft.com
+  GRAPH_MAIL_MAILBOX: pilot-mailbox@example.com
+  ERP_BASE_URL: ""
+  OTLP_ENDPOINT: ""
+  RELEASE_VERSION: v2.0.0
+ingress:
+  enabled: true
+  className: nginx
+  host: trade.example.com
+  tlsSecretName: trade-agent-tls
+networkPolicy:
+  enabled: true
+  ingressControllerNamespace: ingress-nginx
+podDisruptionBudget:
+  minAvailable: 1

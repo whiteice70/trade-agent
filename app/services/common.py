@@ -43,10 +43,12 @@ def next_order_no(db: Session, conversation_id: str) -> int:
 
 def load_active_evidence(db: Session, conversation_id: str) -> tuple[dict, dict]:
     """Return (active_by_field, last_evidence_by_field) using insertion order (sqlite rowid)."""
+    # insertion order: SQLite uses rowid; PostgreSQL uses the BIGSERIAL column added by migration 0002
+    order_col = text("insert_seq") if (db.bind is not None and db.bind.dialect.name == "postgresql") else text("rowid")
     rows = (
         db.query(FieldEvidence)
         .filter(FieldEvidence.conversation_id == conversation_id)
-        .order_by(text("rowid"))
+        .order_by(order_col)
         .all()
     )
     from ..models import Message

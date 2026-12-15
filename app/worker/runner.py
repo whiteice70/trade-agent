@@ -5,6 +5,7 @@ import time
 
 from ..errors import AppError
 from ..models import Job, WorkerHeartbeat
+from ..integrations import delivery as v2_delivery
 from ..services import followups, outbound, pipeline
 from ..services.jobs import claim_next_job, recover_stale_jobs, retry_or_fail
 from ..telemetry.logging import log_event
@@ -16,8 +17,13 @@ def _dispatch(ctx, job: dict, trace_id: str) -> dict:
     if kind in ("PROCESS_MESSAGE", "REEVALUATE"):
         return pipeline.process_extraction_job(ctx, job, trace_id)
     if kind == "DELIVER":
+        if ctx.settings.outbound_mode == "graph" or ctx.settings.channel_mode == "graph_mail":
+            return v2_delivery.process_delivery_job(ctx, job, trace_id)
         return outbound.process_deliver_job(ctx, job, trace_id)
     if kind == "RECONCILE":
+        if (job.get("payload") or {}).get("mode") == "delivery" or ctx.settings.outbound_mode == "graph" \
+                or ctx.settings.channel_mode == "graph_mail":
+            return v2_delivery.process_reconcile_job(ctx, job, trace_id)
         return outbound.process_reconcile_job(ctx, job, trace_id)
     if kind in ("FOLLOWUP_SCAN", "FOLLOWUP_DRAFT"):
         return followups.process_followup_job(ctx, job, trace_id)

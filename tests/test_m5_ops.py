@@ -157,7 +157,7 @@ def test_T34_fresh_migration_seed_backup_restore(tmp_path):
     # migrate + seed twice (idempotent)
     p = _cli(["migrate", "--json", "--db", url])
     assert p.returncode == 0, p.stderr
-    assert _json_stdout(p)["revision"] == "0001_initial"
+    assert _json_stdout(p)["revision"] == "0003_v2_worker"
     s1 = _json_stdout(_cli(["seed", "--dataset", "trade_demo", "--json", "--db", url]))
     assert s1["created"]["tenants"] == 2 and s1["created"]["users"] == 6
     p = _cli(["seed", "--dataset", "trade_demo", "--json", "--db", url])
@@ -264,8 +264,22 @@ def test_T35b_pages_and_assets_served(api, ctx):
     css = api.c.get("/static/app.css")
     assert js.status_code == 200 and "function init" in js.text
     assert css.status_code == 200 and ".layout" in css.text
-    # non-demo safety switch: demo endpoints must not exist outside demo/test envs
+    # v2: unsafe production config (demo routes, demo clock, sqlite) is refused at startup; with demo routes
+    # explicitly disabled the endpoints do not exist at all (404, not just hidden)
     s = make_ctx(tmp_path=Path(__import__("tempfile").mkdtemp()), app_env="production", clock_mode="system")
+    try:
+        from app.config import ConfigError as _CE
+
+        raised = False
+        try:
+            create_app(s.settings, s)
+        except _CE:
+            raised = True
+        assert raised
+    finally:
+        s.close()
+    s = make_ctx(tmp_path=Path(__import__("tempfile").mkdtemp()), app_env="demo", clock_mode="demo",
+                 demo_routes_enabled=False)
     try:
         papi = Api(create_app(s.settings, s))
         r = papi.c.post("/api/v1/demo/session", json={"alias": "alice_a"})

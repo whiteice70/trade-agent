@@ -1,0 +1,23 @@
+groups:
+  - name: trade-agent-pilot
+    rules:
+      - alert: OldestUnprocessedInbound
+        expr: histogram_quantile(0.95, sum(rate(trade_inbound_to_next_action_seconds_bucket[5m])) by (le)) > 120
+        for: 5m
+        labels: {severity: page, owner: ops}
+        annotations: {summary: "最老未处理来信超过 120s，检查 worker 租约与限流", runbook: "ops/runbooks/oncall.md"}
+      - alert: OutboundBudget80
+        expr: max(trade_alerts_active{alert="budget_80"}) == 1
+        for: 1m
+        labels: {severity: ticket, owner: tenant_owner}
+        annotations: {summary: "模型预算达到 80%，核对未结算请求"}
+      - alert: UnknownDeliveriesPending
+        expr: max(trade_alerts_active{alert="unknown_delivery"}) == 1
+        for: 15m
+        labels: {severity: page, owner: channel_owner}
+        annotations: {summary: "存在超过 15 分钟未决投递，只对账不重发", runbook: "ops/runbooks/mailbox-reconnect.md"}
+      - alert: InboundP95TooSlow
+        expr: histogram_quantile(0.95, sum(rate(trade_http_request_duration_seconds_bucket{route_group="/api/v1/inbound"}[5m])) by (le)) > 0.5
+        for: 5m
+        labels: {severity: ticket, owner: backend}
+        annotations: {summary: "已接收入站落库 P95 > 500ms，查连接池/索引/锁"}

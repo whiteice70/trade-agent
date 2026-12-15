@@ -13,7 +13,7 @@ def alembic_config(settings: Settings) -> Config:
     base = Path(settings.base_dir)
     cfg = Config(str(base / "alembic.ini"))
     cfg.set_main_option("script_location", str(base / "migrations"))
-    cfg.set_main_option("sqlalchemy.url", settings.resolved_database_url)
+    cfg.set_main_option("sqlalchemy.url", settings.admin_database_url)
     return cfg
 
 
@@ -28,13 +28,12 @@ def downgrade_db(settings: Settings, revision: str = "base") -> None:
 
 
 def current_revision(settings: Settings) -> str | None:
-    from sqlalchemy import create_engine, text
+    from sqlalchemy import create_engine, inspect, text
 
-    engine = create_engine(settings.resolved_database_url)
+    engine = create_engine(settings.admin_database_url)
     try:
         with engine.connect() as conn:
-            rows = conn.execute(text("SELECT name FROM sqlite_master WHERE type='table' AND name='alembic_version'")).fetchall()
-            if not rows:
+            if "alembic_version" not in inspect(conn).get_table_names():
                 return None
             v = conn.execute(text("SELECT version_num FROM alembic_version")).fetchone()
             return v[0] if v else None

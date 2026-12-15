@@ -1,0 +1,20 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "trade-agent.fullname" . }}
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls: [{hosts: [{{ .Values.ingress.host }}], secretName: {{ .Values.ingress.tlsSecretName }}}]
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - {path: /api, pathType: Prefix, backend: {service: {name: {{ include "trade-agent.fullname" . }}-api, port: {number: 8080}}}}
+          - {path: /auth, pathType: Prefix, backend: {service: {name: {{ include "trade-agent.fullname" . }}-api, port: {number: 8080}}}}
+          - {path: /metrics, pathType: Prefix, backend: {service: {name: {{ include "trade-agent.fullname" . }}-api, port: {number: 8080}}}}
+          - {path: /, pathType: Prefix, backend: {service: {name: {{ include "trade-agent.fullname" . }}-web, port: {number: 3000}}}}
+{{- end }}

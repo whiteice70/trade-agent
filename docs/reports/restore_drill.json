@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "backup": {
+    "file": "var\\restore_drill\\trade_agent.dump",
+    "bytes": 188937,
+    "sha256": "60d263688d29efb02c47ef71dce2647540706a75d294b01d34b9d0ce4284a48a",
+    "duration_seconds": 0.43,
+    "at_epoch": 1797315060
+  },
+  "restore": {
+    "target": "trade_restore_drill",
+    "duration_seconds": 1.82
+  },
+  "tables": 51,
+  "row_count_diffs": {},
+  "safety_critical": {
+    "source": {
+      "do_not_contact": 0,
+      "outbox_rows": 0,
+      "audit_rows": 0,
+      "alembic_revision": "0003_v2_worker"
+    },
+    "restored": {
+      "do_not_contact": 0,
+      "outbox_rows": 0,
+      "audit_rows": 0,
+      "alembic_revision": "0003_v2_worker"
+    }
+  },
+  "rpo_seconds_measured": 17.4,
+  "rto_seconds_measured": 1.82,
+  "rpo_target_met": true,
+  "rto_target_met": true,
+  "scope_note": "Logical pg_dump backup of the local integration database; continuous WAL archiving / PITR, backup encryption at rest and cross-host restore require managed PostgreSQL in the target environment and were NOT executed here. RPO above is measured for this single backup, not a continuous-archive claim.",
+  "cleanup": false
+}

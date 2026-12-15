@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "trade-agent.fullname" . }}-api
+  labels:
+    app.kubernetes.io/component: api
+    {{- include "trade-agent.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.replicaCount }}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app.kubernetes.io/component: api, app.kubernetes.io/instance: {{ .Release.Name }}}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/component: api, app.kubernetes.io/instance: {{ .Release.Name }}}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ .Values.global.serviceAccountName }}
+      {{- with .Values.global.imagePullSecrets }}imagePullSecrets: {{- toYaml . | nindent 8 }}{{- end }}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: api
+          image: {{ include "trade-agent.image" .Values.api.image }}
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+          ports: [{name: http, containerPort: {{ .Values.api.port }}}]
+          envFrom: [{configMapRef: {name: {{ include "trade-agent.fullname" . }}-env}}]
+          env:
+          {{- range $key := .Values.secrets.keys }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: {{ $.Values.secrets.externalSecretRef }}, key: {{ $key }}}}
+          {{- end }}
+          startupProbe: {httpGet: {path: /api/v1/health/live, port: http}, failureThreshold: 30, periodSeconds: 2}
+          readinessProbe: {httpGet: {path: /api/v1/health/ready, port: http}, initialDelaySeconds: 3, periodSeconds: 5, failureThreshold: 6}
+          livenessProbe: {httpGet: {path: /api/v1/health/live, port: http}, initialDelaySeconds: 10, periodSeconds: 10, failureThreshold: 3}
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}, {name: var, mountPath: /app/var}]
+      volumes: [{name: tmp, emptyDir: {}}, {name: var, emptyDir: {}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ include "trade-agent.fullname" . }}-web, labels: {app.kubernetes.io/component: web}}
+spec:
+  replicas: {{ .Values.web.replicaCount }}
+  selector: {matchLabels: {app.kubernetes.io/component: web, app.kubernetes.io/instance: {{ .Release.Name }}}}
+  template:
+    metadata: {labels: {app.kubernetes.io/component: web, app.kubernetes.io/instance: {{ .Release.Name }}}}
+    spec:
+      serviceAccountName: {{ .Values.global.serviceAccountName }}
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: web
+          image: {{ include "trade-agent.image" .Values.web.image }}
+          ports: [{name: http, containerPort: {{ .Values.web.port }}}]
+          env: [{name: API_ORIGIN, value: "http://{{ include "trade-agent.fullname" . }}-api:8080"}, {name: PORT, value: "3000"}, {name: HOSTNAME, value: "0.0.0.0"}]
+          readinessProbe: {httpGet: {path: /login, port: http}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /login, port: http}, periodSeconds: 20}
+          resources: {{- toYaml .Values.web.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ include "trade-agent.fullname" . }}-worker, labels: {app.kubernetes.io/component: worker}}
+spec:
+  replicas: {{ .Values.worker.replicaCount }}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  selector: {matchLabels: {app.kubernetes.io/component: worker, app.kubernetes.io/instance: {{ .Release.Name }}}}
+  template:
+    metadata: {labels: {app.kubernetes.io/component: worker, app.kubernetes.io/instance: {{ .Release.Name }}}}
+    spec:
+      serviceAccountName: {{ .Values.global.serviceAccountName }}
+      terminationGracePeriodSeconds: 90
+      containers:
+        - name: worker
+          image: {{ include "trade-agent.image" .Values.worker.image }}
+          command: ["celery", "-A", "app.worker.celery_app.celery_app", "worker", "-Q", {{ .Values.worker.queues | quote }}, "-c", {{ .Values.worker.concurrency | quote }}, "--loglevel=INFO", "--without-gossip", "--without-mingle"]
+          envFrom: [{configMapRef: {name: {{ include "trade-agent.fullname" . }}-env}}]
+          env:
+          {{- range $key := .Values.secrets.keys }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: {{ $.Values.secrets.externalSecretRef }}, key: {{ $key }}}}
+          {{- end }}
+          lifecycle: {preStop: {exec: {command: ["sh", "-c", "celery -A app.worker.celery_app.celery_app control shutdown || true; sleep 5"]}}}
+          livenessProbe: {exec: {command: ["sh", "-c", "celery -A app.worker.celery_app.celery_app inspect ping -d celery@$HOSTNAME || exit 1"]}, initialDelaySeconds: 30, periodSeconds: 30, timeoutSeconds: 10}
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+      volumes: []
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ include "trade-agent.fullname" . }}-dispatcher, labels: {app.kubernetes.io/component: dispatcher}}
+spec:
+  replicas: {{ .Values.dispatcher.replicaCount }}
+  selector: {matchLabels: {app.kubernetes.io/component: dispatcher, app.kubernetes.io/instance: {{ .Release.Name }}}}
+  template:
+    metadata: {labels: {app.kubernetes.io/component: dispatcher, app.kubernetes.io/instance: {{ .Release.Name }}}}
+    spec:
+      serviceAccountName: {{ .Values.global.serviceAccountName }}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: dispatcher
+          image: {{ include "trade-agent.image" .Values.dispatcher.image }}
+          command: ["python", "-m", "app.v2.cli", "dispatcher-loop", "--interval", {{ .Values.dispatcher.intervalSeconds | quote }}]
+          envFrom: [{configMapRef: {name: {{ include "trade-agent.fullname" . }}-env}}]
+          env:
+          {{- range $key := .Values.secrets.keys }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: {{ $.Values.secrets.externalSecretRef }}, key: {{ $key }}}}
+          {{- end }}
+          resources: {{- toYaml .Values.dispatcher.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]

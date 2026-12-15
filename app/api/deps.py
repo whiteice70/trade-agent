@@ -7,6 +7,7 @@ from fastapi import Request
 from sqlalchemy.orm import Session
 
 from ..context import AppContext
+from ..db import TENANT_CTX
 from ..errors import AuthError, ForbiddenError, NotFoundError
 from ..models import (
     AuthSession,
@@ -22,7 +23,9 @@ from ..models import (
     Quote,
     Tenant,
     User,
+    WebSession,
 )
+from ..security import sessions as web_sessions
 from ..utils import utcnow
 
 UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
@@ -33,8 +36,10 @@ class AuthCtx:
     user: User
     membership: Membership
     tenant: Tenant
-    session: AuthSession
+    session: object  # AuthSession (demo) or WebSession (OIDC)
     via_cookie: bool
+    method: str = "demo"  # demo | oidc
+    web_session: WebSession | None = None
 
 
 def get_ctx(request: Request) -> AppContext:
@@ -43,12 +48,56 @@ def get_ctx(request: Request) -> AppContext:
 
 def require_demo(request: Request) -> None:
     ctx = get_ctx(request)
-    if not ctx.settings.is_demo:
+    if not (ctx.settings.is_demo and ctx.settings.demo_routes_enabled):
         raise NotFoundError("演示入口在当前环境已禁用")
+
+
+def _authenticate_web(request: Request, ctx: AppContext) -> AuthCtx | None:
+    raw = request.cookies.get(web_sessions.SESSION_COOKIE)
+    if not raw:
+        return None
+    with ctx.db.session() as db:
+        ws = web_sessions.find_active_session(db, raw, utcnow())
+        if ws is None:
+            return None
+        member = db.get(Membership, ws.membership_id)
+        if member is None or not member.enabled or member.user_id != ws.user_id or member.tenant_id != ws.tenant_id:
+            # membership disabled/removed: revoke every session of this member immediately
+            web_sessions.revoke_sessions_for_user(db, ws.tenant_id, ws.user_id, "membership_disabled")
+            db.commit()
+            raise AuthError("成员身份已停用，会话已撤销", code="MEMBERSHIP_DISABLED", next_action="contact_admin")
+        user = db.get(User, ws.user_id)
+        tenant = db.get(Tenant, ws.tenant_id)
+        if user is None or tenant is None:
+            raise AuthError("身份已失效", code="IDENTITY_REVOKED", next_action="login")
+        if request.method in UNSAFE_METHODS:
+            csrf = request.headers.get(ctx.settings.csrf_header) or ""
+            if not csrf or csrf != ws.csrf_token:
+                raise ForbiddenError("CSRF 校验失败，请刷新页面后重试", code="CSRF_INVALID", next_action="reload_page")
+        now = utcnow()
+        ws.last_seen_at = now
+        last_rotation = ws.rotated_at or ws.created_at
+        if ctx.settings.session_rotate_seconds > 0 and (now - last_rotation).total_seconds() >= ctx.settings.session_rotate_seconds:
+            new_raw = web_sessions.rotate_session_token(db, ws, now)
+            request.state.rotated_session_token = new_raw
+        db.commit()
+        TENANT_CTX.set(tenant.id)
+        request.state.session_id = ws.id
+        return AuthCtx(user=user, membership=member, tenant=tenant, session=ws, via_cookie=True,
+                       method="oidc", web_session=ws)
 
 
 def authenticate(request: Request) -> AuthCtx:
     ctx = get_ctx(request)
+    # 1) enterprise web session (OIDC) takes precedence when the cookie is present and valid
+    if request.cookies.get(web_sessions.SESSION_COOKIE):
+        web = _authenticate_web(request, ctx)
+        if web is not None:
+            return web
+        if not (ctx.settings.is_demo and ctx.settings.demo_routes_enabled):
+            raise AuthError("会话已失效，请重新登录", code="SESSION_EXPIRED", next_action="login")
+
+    # 2) legacy demo tokens (only in demo/test with demo routes explicitly enabled)
     token = None
     via_cookie = False
     auth_header = request.headers.get("Authorization") or ""
@@ -58,11 +107,13 @@ def authenticate(request: Request) -> AuthCtx:
         token = request.cookies.get("td_session")
         via_cookie = True
     if not token:
-        raise AuthError("请先登录演示身份")
+        raise AuthError("请先登录", code="UNAUTHENTICATED", next_action="login")
+    if not (ctx.settings.is_demo and ctx.settings.demo_routes_enabled):
+        raise AuthError("演示会话在当前环境已禁用，请使用企业单点登录", code="DEMO_AUTH_DISABLED", next_action="login")
     with ctx.db.session() as db:
         sess = db.get(AuthSession, token)
         if sess is None or sess.expires_at <= utcnow():
-            raise AuthError("会话已失效，请重新登录")
+            raise AuthError("会话已失效，请重新登录", code="SESSION_EXPIRED", next_action="login")
         user = db.get(User, sess.user_id)
         member = (
             db.query(Membership)
@@ -71,12 +122,14 @@ def authenticate(request: Request) -> AuthCtx:
         )
         tenant = db.get(Tenant, sess.tenant_id)
         if user is None or member is None or tenant is None:
-            raise AuthError("身份已失效")
+            raise AuthError("身份已失效", code="IDENTITY_REVOKED", next_action="login")
         if via_cookie and request.method in UNSAFE_METHODS:
             csrf = request.headers.get("X-CSRF-Token") or ""
             if not csrf or csrf != sess.csrf_token:
                 raise ForbiddenError("CSRF 校验失败，请刷新页面后重试", code="CSRF_INVALID", next_action="reload_page")
-        return AuthCtx(user=user, membership=member, tenant=tenant, session=sess, via_cookie=via_cookie)
+        TENANT_CTX.set(tenant.id)
+        return AuthCtx(user=user, membership=member, tenant=tenant, session=sess, via_cookie=via_cookie,
+                       method="demo")
 
 
 def is_manager(auth: AuthCtx) -> bool:

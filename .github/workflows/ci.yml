@@ -1,0 +1,74 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/secret_scan.py
+  backend-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.lock
+      - run: python -m app migrate --json
+      - run: python -m app seed --dataset trade_demo --json
+      - run: python -m pytest tests/test_m1_inquiry.py tests/test_m2_quote.py tests/test_m3_followup.py tests/test_m3_concurrency.py tests/test_m4_agent.py tests/test_m4_live_stub.py tests/test_m5_ops.py -q
+      - run: python -m app eval --cases evals/cases.jsonl --mode rules
+      - run: python -m app eval --cases evals/cases.jsonl --mode replay
+  backend-v2-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_USER: postgres, POSTGRES_DB: trade_agent}
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d trade_agent" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["56379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.lock
+      - name: roles + migrations on CI postgres
+        env:
+          DATABASE_ADMIN_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:55432/trade_agent
+          DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:55432/trade_agent
+        run: |
+          python -m app migrate --json
+          python -c "import psycopg; c=psycopg.connect('postgresql://postgres:postgres@127.0.0.1:55432/trade_agent'); c.execute(\"ALTER ROLE trade_app LOGIN PASSWORD 'trade_app_dev_password'\"); c.commit(); c.close()"
+      - name: v2 integration tests (P01-P24 local levels)
+        env: {V2_PG_ADMIN_BASE: "postgresql+psycopg://postgres:postgres@127.0.0.1:55432", V2_PG_APP_PASSWORD: trade_app_dev_password}
+        run: python -m pytest tests/v2 -q
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: apps/web/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/web
+      - run: npx tsc --noEmit
+        working-directory: apps/web
+      - run: npx next build
+        working-directory: apps/web
+        env: {NEXT_TELEMETRY_DISABLED: "1"}
+      - run: python scripts/generate_web_types.py && git diff --exit-code apps/web/lib/api-types.ts
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [backend-domain]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t trade-agent-api:ci .
+      - run: docker build -f Dockerfile.web -t trade-agent-web:ci .

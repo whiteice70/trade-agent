@@ -59,8 +59,9 @@ def receive_inbound(ctx, data: dict, *, actor_id: str | None = None, trace_id: s
                        code="INVALID_INBOUND", status=400, next_action="fix_request")
 
     with ctx.db.tx() as db:
-        # acquire the SQLite write lock up-front so concurrent identical inbounds serialize cleanly
-        db.execute(text("BEGIN IMMEDIATE"))
+        # SQLite only: acquire the write lock up-front so concurrent identical inbounds serialize cleanly
+        if db.bind is not None and db.bind.dialect.name == "sqlite":
+            db.execute(text("BEGIN IMMEDIATE"))
         acct = db.query(ChannelAccount).filter(ChannelAccount.account_key == channel_account).first()
         if acct is None or not acct.active:
             raise NotFoundError("渠道账号未绑定", code="CHANNEL_ACCOUNT_NOT_FOUND")

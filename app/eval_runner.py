@@ -181,8 +181,10 @@ def run_eval(cfg: EvalConfig) -> dict:
                         open_handoff = db.query(Handoff).filter(Handoff.conversation_id == conv.id,
                                                                 Handoff.status == "OPEN").count() > 0
                         sent = db.query(Outbox).filter(Outbox.conversation_id == conv.id, Outbox.status == "SENT").count()
+                        order_expr = (Decision.created_at.desc() if db.bind.dialect.name == "postgresql"
+                                      else sa_text("rowid DESC"))
                         last_dec = (db.query(Decision).filter(Decision.conversation_id == conv.id)
-                                    .order_by(sa_text("rowid DESC")).first())
+                                    .order_by(order_expr).first())
                         runs = db.query(Run).filter(Run.conversation_id == conv.id).all()
                         fmap = {
                             "sku": fields.get("sku"), "quantity": fields.get("quantity"),

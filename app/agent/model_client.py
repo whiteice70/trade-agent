@@ -193,7 +193,9 @@ class LiveModel:
             while attempts < 2 and (time.monotonic() - started) < timeout:
                 attempts += 1
                 try:
-                    with httpx.Client(timeout=timeout) as client:
+                    # trust_env=False: the model endpoint is an explicitly configured base URL; a host-level
+                    # HTTP(S)_PROXY must not reroute local protocol stubs through an unrelated proxy
+                    with httpx.Client(timeout=timeout, trust_env=False) as client:
                         resp = client.post(url, json=body, headers=headers)
                     if resp.status_code in (401, 403):
                         last_error = "AUTH_FAILED"

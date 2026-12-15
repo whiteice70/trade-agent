@@ -424,6 +424,8 @@ class Job(Base):
     max_attempts = Column(Integer, default=3, nullable=False)
     last_error = Column(Text, nullable=True)
     next_retry_at = Column(DateTime, nullable=True)
+    generation = Column(Integer, default=1, nullable=True)
+    quarantined_reason = Column(String(200), nullable=True)
     created_at = Column(DateTime, default=utcnow, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
 
@@ -450,6 +452,17 @@ class Outbox(Base):
     blocked_reason = Column(String(120), nullable=True)
     base_inbound_seq = Column(Integer, default=0, nullable=False)
     dispatched_by = Column(String(40), nullable=True)
+    # ---- v2 delivery state machine fields (added by migration 0002 for existing databases) ----
+    channel_account_id = Column(String(60), nullable=True)
+    operation_key = Column(String(120), nullable=True)
+    delivery_status = Column(String(24), nullable=True)
+    accepted_at = Column(DateTime, nullable=True)
+    sent_at = Column(DateTime, nullable=True)
+    failed_at = Column(DateTime, nullable=True)
+    authorized_by = Column(String(40), nullable=True)
+    authorization_reason = Column(String(200), nullable=True)
+    recipient_snapshot = Column(JSON, nullable=True)
+    approval_digest = Column(String(64), nullable=True)
     created_at = Column(DateTime, default=utcnow, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
 
@@ -620,3 +633,293 @@ class BudgetReservation(Base):
     state = Column(String(20), default="RESERVED", nullable=False)  # RESERVED | SETTLED | RELEASED
     created_at = Column(DateTime, default=utcnow, nullable=False)
     settled_at = Column(DateTime, nullable=True)
+
+
+# ============================================================ v2 production upgrade models
+# Every business table below carries tenant_id and is covered by PostgreSQL RLS (migration 0002).
+# Identity/routing tables (users, memberships, auth_sessions, web_sessions, identity_links,
+# channel_accounts, tenants, kv, demo_clock, worker_heartbeats) intentionally have no RLS because they are
+# needed before a tenant context exists and contain no customer content.
+
+
+class IdentityLink(Base):
+    __tablename__ = "identity_links"
+    __table_args__ = (UniqueConstraint("issuer", "subject", name="uq_identity_issuer_subject"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    issuer = Column(String(300), nullable=False)
+    subject = Column(String(300), nullable=False)
+    user_id = Column(String(40), ForeignKey("users.id"), nullable=False, index=True)
+    email = Column(String(200), nullable=True)
+    email_verified = Column(Boolean, default=False, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    last_login_at = Column(DateTime, nullable=True)
+    revoked_at = Column(DateTime, nullable=True)
+
+
+class WebSession(Base):
+    """Server-side browser session for OIDC logins. Only a hash of the cookie token is stored."""
+    __tablename__ = "web_sessions"
+    id = Column(String(40), primary_key=True, default=_id)
+    token_hash = Column(String(64), nullable=False, unique=True, index=True)
+    user_id = Column(String(40), ForeignKey("users.id"), nullable=False, index=True)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    membership_id = Column(String(40), nullable=False)
+    csrf_token = Column(String(64), nullable=False)
+    auth_method = Column(String(20), default="oidc", nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    last_seen_at = Column(DateTime, nullable=True)
+    rotated_at = Column(DateTime, nullable=True)
+    rotated_from = Column(String(40), nullable=True)
+    revoked_at = Column(DateTime, nullable=True)
+    revoke_reason = Column(String(120), nullable=True)
+    idp_sid = Column(String(200), nullable=True)
+    user_agent_hash = Column(String(64), nullable=True)
+    ip_hash = Column(String(64), nullable=True)
+
+
+class SyncCursor(Base):
+    __tablename__ = "sync_cursors"
+    __table_args__ = (UniqueConstraint("channel_account_id", "folder", name="uq_cursor_account_folder"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    channel_account_id = Column(String(40), ForeignKey("channel_accounts.id"), nullable=False, index=True)
+    folder = Column(String(40), nullable=False)  # inbox | sentitems
+    cursor_encrypted = Column(Text, nullable=True)  # Fernet-encrypted deltaLink/nextLink
+    cursor_hash = Column(String(64), nullable=True)
+    generation = Column(Integer, default=1, nullable=False)
+    history_done = Column(Boolean, default=False, nullable=False)
+    history_marker = Column(String(200), nullable=True)
+    last_success_at = Column(DateTime, nullable=True)
+    last_page_at = Column(DateTime, nullable=True)
+    last_error = Column(String(300), nullable=True)
+    auth_state = Column(String(30), default="connected", nullable=False)  # connected | expired | revoked | error
+    backoff_until = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class InboundEvent(Base):
+    __tablename__ = "inbound_events"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "channel_account_id", "provider_message_id", name="uq_inbound_provider_message"),
+        Index("ix_inbound_events_account_received", "channel_account_id", "received_at"),
+    )
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    channel_account_id = Column(String(40), ForeignKey("channel_accounts.id"), nullable=False, index=True)
+    provider_message_id = Column(String(300), nullable=False)
+    folder = Column(String(40), nullable=False, default="inbox")
+    direction = Column(String(10), nullable=False, default="inbound")  # inbound | outbound (own sent copy)
+    internet_message_id = Column(String(500), nullable=True, index=True)
+    conversation_key = Column(String(300), nullable=True, index=True)  # provider conversationId / thread root
+    in_reply_to = Column(String(500), nullable=True)
+    from_address = Column(String(300), nullable=True)
+    to_addresses = Column(JSON, nullable=False, default=list)
+    cc_addresses = Column(JSON, nullable=False, default=list)
+    subject = Column(String(500), nullable=True)
+    headers = Column(JSON, nullable=False, default=dict)
+    body_hash = Column(String(64), nullable=False)
+    body_text = Column(Text, nullable=True)  # stored for audit; never written to logs
+    attachments_meta = Column(JSON, nullable=False, default=list)
+    occurred_at = Column(DateTime, nullable=False)
+    received_at = Column(DateTime, default=utcnow, nullable=False)
+    classification = Column(String(40), nullable=True)
+    # customer_reply | new_inquiry | auto_reply | bounce | own_sent | same_subject_other_buyer | forward | unknown
+    classification_reason = Column(String(300), nullable=True)
+    ocr_status = Column(String(20), nullable=True)
+    status = Column(String(20), default="NEW", nullable=False)  # NEW | PROCESSED | ARCHIVED | TRIAGED | QUARANTINED
+    history_sync = Column(Boolean, default=False, nullable=False)
+    message_id = Column(String(40), nullable=True, index=True)
+    conversation_id = Column(String(40), nullable=True, index=True)
+    process_seq = Column(Integer, nullable=True)
+    sync_generation = Column(Integer, default=1, nullable=False)
+
+
+class ConversationGuard(Base):
+    __tablename__ = "conversation_guards"
+    conversation_id = Column(String(40), ForeignKey("conversations.id"), primary_key=True)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    last_inbound_seq = Column(Integer, default=0, nullable=False)
+    guard_version = Column(Integer, default=1, nullable=False)
+    control_mode = Column(String(30), default="AUTO", nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class GraphRun(Base):
+    __tablename__ = "graph_runs"
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    conversation_id = Column(String(40), ForeignKey("conversations.id"), nullable=False, index=True)
+    run_id = Column(String(80), nullable=False, index=True)
+    graph_version = Column(String(40), nullable=False)
+    input_revision = Column(Integer, nullable=False, default=0)
+    inbound_seq = Column(Integer, nullable=False, default=0)
+    status = Column(String(30), nullable=False, default="RUNNING")
+    # RUNNING | WAITING_HUMAN | DONE | FAILED | CANCELLED
+    exit_reason = Column(String(80), nullable=True)
+    pending_action = Column(String(80), nullable=True)
+    pending_payload = Column(JSON, nullable=False, default=dict)
+    checkpoint_ref = Column(String(80), nullable=True)
+    state = Column(JSON, nullable=False, default=dict)
+    decision_id = Column(String(40), nullable=True)
+    graph_nodes = Column(JSON, nullable=False, default=list)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+    finished_at = Column(DateTime, nullable=True)
+
+
+class GraphCheckpoint(Base):
+    __tablename__ = "graph_checkpoints"
+    __table_args__ = (UniqueConstraint("run_id", "step", name="uq_checkpoint_run_step"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    run_id = Column(String(40), ForeignKey("graph_runs.id"), nullable=False, index=True)
+    checkpoint_id = Column(String(80), nullable=False)
+    step = Column(String(60), nullable=False)
+    graph_version = Column(String(40), nullable=False)
+    state = Column(JSON, nullable=False, default=dict)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    expires_at = Column(DateTime, nullable=True)
+
+
+class JobDispatch(Base):
+    __tablename__ = "job_dispatches"
+    __table_args__ = (Index("ix_job_dispatches_job_gen", "job_id", "generation"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    job_id = Column(String(40), ForeignKey("jobs.id"), nullable=False, index=True)
+    tenant_id = Column(String(40), nullable=False, index=True)
+    generation = Column(Integer, nullable=False, default=1)
+    owner_token = Column(String(80), nullable=True)
+    lease_until = Column(DateTime, nullable=True)
+    state = Column(String(20), nullable=False, default="ENQUEUED")  # ENQUEUED | RUNNING | DONE | EXPIRED | FAILED
+    leased_at = Column(DateTime, nullable=True)
+    last_enqueued_at = Column(DateTime, nullable=True)
+    enqueued_count = Column(Integer, nullable=False, default=0)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class DeliveryAttempt(Base):
+    __tablename__ = "delivery_attempts"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "operation_key", name="uq_delivery_operation_key"),
+        UniqueConstraint("outbox_id", "attempt_no", name="uq_delivery_attempt_no"),
+    )
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    outbox_id = Column(String(40), ForeignKey("outbox.id"), nullable=False, index=True)
+    attempt_no = Column(Integer, nullable=False, default=1)
+    operation_key = Column(String(120), nullable=False)
+    provider_ref = Column(String(300), nullable=True)
+    internet_message_id = Column(String(500), nullable=True)
+    status = Column(String(20), nullable=False, default="SUBMITTING")
+    # SUBMITTING | ACCEPTED | SENT | DELIVERED | UNKNOWN | FAILED | BOUNCED
+    result_source = Column(String(40), nullable=True)  # provider_202 | sent_copy | delivery_event | reconcile | error
+    request_hash = Column(String(64), nullable=False)
+    accepted_at = Column(DateTime, nullable=True)
+    sent_at = Column(DateTime, nullable=True)
+    delivered_at = Column(DateTime, nullable=True)
+    provider_response = Column(JSON, nullable=False, default=dict)
+    error = Column(String(300), nullable=True)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class KnowledgeChunk(Base):
+    __tablename__ = "knowledge_chunks"
+    __table_args__ = (
+        Index("ix_knowledge_chunks_scope", "tenant_id", "sku", "language", "disclosure_level"),
+        Index("ix_knowledge_chunks_doc", "doc_id", "doc_version"),
+    )
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    doc_id = Column(String(40), ForeignKey("knowledge_docs.id"), nullable=False, index=True)
+    doc_version = Column(Integer, nullable=False)
+    doc_status = Column(String(20), default="PUBLISHED", nullable=False)  # copied from doc; withdrawn filtered at read time
+    doc_key = Column(String(40), nullable=False)
+    title = Column(String(240), nullable=False)
+    sku = Column(String(60), nullable=True)
+    language = Column(String(10), default="en", nullable=False)
+    disclosure_level = Column(String(20), default="public", nullable=False)
+    effective_from = Column(DateTime, nullable=True)
+    effective_to = Column(DateTime, nullable=True)
+    chunk_index = Column(Integer, nullable=False, default=0)
+    content = Column(Text, nullable=False)
+    content_hash = Column(String(64), nullable=False)
+    search_text = Column(Text, nullable=False, default="")  # pre-tokenized (English words + Chinese bigrams)
+    embedding_model = Column(String(60), nullable=False)
+    embedding_dim = Column(Integer, nullable=False, default=384)
+    embedding_status = Column(String(20), default="PENDING", nullable=False)  # PENDING | READY | FAILED
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class UsageReservation(Base):
+    __tablename__ = "usage_reservations"
+    __table_args__ = (UniqueConstraint("tenant_id", "operation_key", name="uq_usage_operation_key"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False, index=True)
+    billing_day = Column(String(10), nullable=False, index=True)
+    operation_key = Column(String(160), nullable=False)
+    model_name = Column(String(80), nullable=True)
+    run_id = Column(String(80), nullable=True)
+    reserved_micros = Column(BigInteger, nullable=False, default=0)
+    settled_micros = Column(BigInteger, nullable=False, default=0)
+    unknown_micros = Column(BigInteger, nullable=False, default=0)
+    status = Column(String(20), nullable=False, default="RESERVED")  # RESERVED | SETTLED | UNKNOWN | RELEASED
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class ReleaseFlag(Base):
+    __tablename__ = "release_flags"
+    __table_args__ = (UniqueConstraint("scope", "tenant_id", name="uq_release_flag_scope"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    scope = Column(String(20), nullable=False, default="tenant")  # global | tenant
+    tenant_id = Column(String(40), nullable=True, index=True)
+    outbound_enabled = Column(Boolean, nullable=False, default=False)
+    policy_version = Column(String(40), nullable=False, default="A-v1")
+    reason = Column(Text, nullable=True)
+    operated_by = Column(String(40), nullable=True)
+    operated_at = Column(DateTime, default=utcnow, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class EventStream(Base):
+    __tablename__ = "event_stream"
+    __table_args__ = (Index("ix_event_stream_tenant_id", "tenant_id", "id"),)
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    tenant_id = Column(String(40), ForeignKey("tenants.id"), nullable=False)
+    event_type = Column(String(60), nullable=False)
+    object_type = Column(String(40), nullable=False)
+    object_id = Column(String(60), nullable=True)
+    version = Column(Integer, nullable=True)
+    payload = Column(JSON, nullable=False, default=dict)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
+
+
+class MigrationRun(Base):
+    __tablename__ = "migration_runs"
+    id = Column(String(40), primary_key=True, default=_id)
+    source_system = Column(String(60), nullable=False)
+    source_hash = Column(String(64), nullable=False)
+    app_version = Column(String(40), nullable=True)
+    status = Column(String(20), nullable=False, default="RUNNING")  # RUNNING | COMPLETED | FAILED
+    mode = Column(String(20), nullable=False, default="dry_run")  # dry_run | apply | resume
+    summary = Column(JSON, nullable=False, default=dict)
+    started_at = Column(DateTime, default=utcnow, nullable=False)
+    finished_at = Column(DateTime, nullable=True)
+
+
+class MigrationIdMap(Base):
+    __tablename__ = "migration_id_map"
+    __table_args__ = (UniqueConstraint("source_system", "entity", "old_id", name="uq_migration_old_id"),)
+    id = Column(String(40), primary_key=True, default=_id)
+    source_system = Column(String(60), nullable=False)
+    entity = Column(String(40), nullable=False)
+    old_id = Column(String(80), nullable=False)
+    new_id = Column(String(80), nullable=False)
+    tenant_id = Column(String(40), nullable=True, index=True)
+    run_id = Column(String(80), nullable=True)
+    created_at = Column(DateTime, default=utcnow, nullable=False)

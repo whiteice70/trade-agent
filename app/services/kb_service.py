@@ -84,6 +84,13 @@ def publish_knowledge_doc(ctx, db: Session, doc: KnowledgeDoc, membership, note:
     audit(db, doc.tenant_id, membership.user_id, "knowledge.published", "knowledge_doc", doc.id, reason=note,
           before={"status": "DRAFT/ RETIRED"}, after={"status": "PUBLISHED", "version": doc.version,
                                                       "retired_previous": [o.id for o in older]}, trace_id=trace_id)
+    # index the newly published version for hybrid retrieval (chunks keep doc_id/version; withdrawn docs are filtered
+    # at read time and are never returned once their KnowledgeDoc status changes)
+    from ..integrations.retrieval import index_document, mark_document_retired
+
+    for o in older:
+        mark_document_retired(db, o)
+    index_document(ctx, db, doc)
     db.flush()
     return doc
 
@@ -97,6 +104,9 @@ def retire_knowledge_doc(ctx, db: Session, doc: KnowledgeDoc, membership, note: 
     doc.review_note = note
     audit(db, doc.tenant_id, membership.user_id, "knowledge.retired", "knowledge_doc", doc.id, reason=note,
           after={"status": "RETIRED"}, trace_id=trace_id)
+    from ..integrations.retrieval import mark_document_retired
+
+    mark_document_retired(db, doc)
     db.flush()
     return doc
 

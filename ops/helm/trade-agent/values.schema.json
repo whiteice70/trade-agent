@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["global", "api", "web", "worker", "dispatcher", "ingress"],
+  "properties": {
+    "global": {"type": "object", "required": ["environment"], "properties": {"environment": {"enum": ["staging", "production"]}}},
+    "api": {"type": "object", "required": ["image", "replicaCount", "env"], "properties": {
+      "image": {"type": "object", "required": ["repository", "tag"], "properties": {"repository": {"type": "string", "minLength": 1}, "tag": {"type": "string"}, "digest": {"type": "string"}}},
+      "replicaCount": {"type": "integer", "minimum": 1},
+      "env": {"type": "object", "required": ["APP_ENV", "AUTH_MODE", "DEMO_ROUTES_ENABLED", "OUTBOUND_ENABLED", "REQUIRE_HUMAN_APPROVAL"], "properties": {
+        "APP_ENV": {"enum": ["staging", "production"]},
+        "AUTH_MODE": {"const": "oidc"},
+        "DEMO_ROUTES_ENABLED": {"const": "false"},
+        "OUTBOUND_ENABLED": {"enum": ["true", "false"]},
+        "REQUIRE_HUMAN_APPROVAL": {"const": "true"},
+        "OIDC_JIT_PROVISIONING": {"enum": ["true", "false"]},
+        "LOG_BODY": {"const": "false"},
+        "TRACE_CONTENT": {"const": "false"}
+      }}
+    }},
+    "web": {"type": "object", "required": ["image", "replicaCount"]},
+    "worker": {"type": "object", "required": ["image", "replicaCount"]},
+    "dispatcher": {"type": "object", "required": ["image", "replicaCount"]},
+    "ingress": {"type": "object", "required": ["enabled", "host"]}
+  }
+}

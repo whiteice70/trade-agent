@@ -1,0 +1,25 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ include "trade-agent.fullname" . }}-default-deny}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ .Values.networkPolicy.ingressControllerNamespace }}}}}]
+      ports: [{protocol: TCP, port: 8080}, {protocol: TCP, port: 3000}]
+    - from: [{podSelector: {matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}}}}]
+      ports: [{protocol: TCP, port: 8080}, {protocol: TCP, port: 3000}]
+  egress:
+    - to: [{podSelector: {matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}}}}]
+    - ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}, {protocol: TCP, port: 5432}, {protocol: TCP, port: 6379}, {protocol: TCP, port: 443}, {protocol: TCP, port: 4318}]
+{{- end }}
+{{- if .Values.podDisruptionBudget.minAvailable }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: {{ include "trade-agent.fullname" . }}-api}
+spec:
+  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
+  selector: {matchLabels: {app.kubernetes.io/component: api, app.kubernetes.io/instance: {{ .Release.Name }}}}
+{{- end }}

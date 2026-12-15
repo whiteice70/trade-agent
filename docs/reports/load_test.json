@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "profile": {
+    "duration_s": 30.0,
+    "rate_per_s": 5.0,
+    "burst": 20,
+    "total_sent": 170,
+    "env": "single local API (SQLite WAL, embedded worker, rules mode, no external calls)",
+    "spec_note": "Spec suggests 15 min @5/s with 50 concurrent sessions and 10 tenants on staging hardware; this run is a shortened local smoke profile, not the S-level capacity sign-off."
+  },
+  "accepted": {
+    "n": 170,
+    "p50_ms": 9.815,
+    "p95_ms": 225.392,
+    "p99_ms": 558.469,
+    "target_p95_ms": 500,
+    "met": true
+  },
+  "inbound_to_next_action": {
+    "n": 170,
+    "p50_ms": 14579.814,
+    "p95_ms": 29247.534,
+    "target_p95_ms": 15000,
+    "met": false
+  },
+  "pending_after_20s": 0,
+  "errors": []
+}

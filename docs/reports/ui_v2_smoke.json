@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "step": "screenshot",
+      "name": "01_login_1440x900.png"
+    },
+    {
+      "step": "screenshot",
+      "name": "02_workbench_empty_1440x900.png"
+    },
+    {
+      "step": "screenshot",
+      "name": "03_round2_quote_preview_1440x900.png"
+    },
+    {
+      "step": "concurrent_edit_applied",
+      "draft_version": 2
+    },
+    {
+      "step": "draft_conflict_preserved_local_text",
+      "ok": true
+    },
+    {
+      "step": "screenshot",
+      "name": "04_draft_conflict_409_1440x900.png"
+    },
+    {
+      "step": "screenshot",
+      "name": "05_delivery_sent_evidence_1440x900.png"
+    },
+    {
+      "step": "desktop_flow_complete",
+      "ok": true
+    },
+    {
+      "step": "screenshot",
+      "name": "06_mobile_conversation_390x844.png"
+    },
+    {
+      "step": "screenshot",
+      "name": "07_mobile_requirements_390x844.png"
+    },
+    {
+      "step": "screenshot",
+      "name": "08_mobile_delivery_390x844.png"
+    },
+    {
+      "step": "mobile_flow_complete",
+      "ok": true
+    }
+  ],
+  "screenshots": [
+    "docs/screenshots_v2/01_login_1440x900.png",
+    "docs/screenshots_v2/02_workbench_empty_1440x900.png",
+    "docs/screenshots_v2/03_round2_quote_preview_1440x900.png",
+    "docs/screenshots_v2/04_draft_conflict_409_1440x900.png",
+    "docs/screenshots_v2/05_delivery_sent_evidence_1440x900.png",
+    "docs/screenshots_v2/06_mobile_conversation_390x844.png",
+    "docs/screenshots_v2/07_mobile_requirements_390x844.png",
+    "docs/screenshots_v2/08_mobile_delivery_390x844.png"
+  ],
+  "console_exceptions": [],
+  "base": "http://127.0.0.1:58384",
+  "desktop_overflow_px": 0,
+  "mobile_overflow_px": 0
+}

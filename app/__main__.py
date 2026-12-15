@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 import uuid
+from dataclasses import replace
 from pathlib import Path
 
 from .config import BASE_DIR, ConfigError, Settings
@@ -98,7 +99,68 @@ def cmd_doctor(args) -> int:
             add("seed", n_tenants > 0, f"tenants={n_tenants}" if n_tenants else "no demo data yet",
                 level="warn", next_command="python -m app seed --dataset trade_demo")
     else:
-        add("database", True, "non-sqlite DATABASE_URL configured (not checked by doctor)")
+        from . import dbutil
+        from sqlalchemy import create_engine, inspect, text
+
+        rev = None
+        tables = []
+        try:
+            eng = create_engine(s.admin_database_url)
+            with eng.connect() as conn:
+                tables = inspect(conn).get_table_names()
+                if "alembic_version" in tables:
+                    row = conn.execute(text("SELECT version_num FROM alembic_version")).fetchone()
+                    rev = row[0] if row else None
+            eng.dispose()
+            add("database", True, f"postgresql reachable; revision={rev}; tables={len(tables)}")
+        except Exception as exc:  # noqa: BLE001
+            add("database", False, f"postgresql connection failed: {type(exc).__name__}")
+        add("database_migrations", rev == "0003_v2_worker", f"revision={rev} (expected 0003_v2_worker)",
+            next_command="python -m app migrate")
+        try:
+            eng = create_engine(s.admin_database_url)
+            with eng.connect() as conn:
+                ext = conn.execute(text("SELECT extversion FROM pg_extension WHERE extname='vector'")).fetchone()
+                add("pgvector", bool(ext), f"vector extversion={ext[0]}" if ext else "vector extension missing")
+                n_rls = conn.execute(text(
+                    "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace "
+                    "WHERE n.nspname='public' AND c.relrowsecurity AND c.relforcerowsecurity")).fetchone()[0]
+                add("rls_forced_tables", n_rls >= 30, f"tables with ENABLE+FORCE RLS: {n_rls}")
+            eng.dispose()
+            eng = create_engine(s.resolved_database_url)
+            with eng.connect() as conn:
+                role = conn.execute(text(
+                    "SELECT current_user, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user")).fetchone()
+                if role:
+                    ok_role = not role[1] and not role[2]
+                    add("runtime_role_rls", ok_role, f"user={role[0]} superuser={role[1]} bypassrls={role[2]}")
+            eng.dispose()
+        except Exception as exc:  # noqa: BLE001
+            add("pg_hardening_probe", False, f"{type(exc).__name__}: {exc}", level="warn")
+        if s.broker_url:
+            try:
+                import redis as _redis
+
+                r = _redis.Redis.from_url(s.broker_url, socket_timeout=2, socket_connect_timeout=2)
+                r.ping()
+                add("broker", True, "redis ping ok")
+                r.close()
+            except Exception as exc:  # noqa: BLE001
+                add("broker", False, f"redis ping failed: {type(exc).__name__}", level="warn")
+        else:
+            add("broker", True, "BROKER_URL not set (inline runner only)", level="warn")
+        for name, url in (("oidc", s.oidc_issuer), ("graph_mail", s.graph_mail_base_url), ("erp", s.erp_base_url)):
+            if url:
+                try:
+                    import httpx as _httpx
+
+                    with _httpx.Client(timeout=3, trust_env=False) as c:
+                        c.get(url if name == "oidc" else url)
+                    add(f"{name}_endpoint", True, "reachable")
+                except Exception:  # noqa: BLE001
+                    add(f"{name}_endpoint", False, "configured endpoint not reachable", level="warn")
+            else:
+                add(f"{name}_endpoint", True, "not configured (local/test double only)", level="warn")
 
     # port availability
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -155,7 +217,11 @@ def cmd_migrate(args) -> int:
 
 def cmd_seed(args) -> int:
     s = _settings(args)
-    ctx = AppContext(s)
+    if s.is_postgres and not s.is_demo:
+        # non-demo PG: seeding demo identities is never allowed; use migrate-data for real imports
+        _print({"ok": False, "error": "seed is only available for demo/test environments"}, args.as_json)
+        return 1
+    ctx = AppContext(replace(s, database_url=s.admin_database_url) if s.is_postgres else s)
     try:
         from .seed import seed_demo
 

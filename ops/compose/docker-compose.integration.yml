@@ -1,0 +1,127 @@
+# Isolated integration stack (loopback bindings only). Credentials here are LOCAL test values, never production.
+name: trade-agent-v2-integration
+x-api-env: &api-env
+  APP_ENV: staging
+  DEMO_ROUTES_ENABLED: "false"
+  AUTH_MODE: oidc
+  DATABASE_URL: postgresql+psycopg://trade_app:trade_app_dev_password@postgres:5432/trade_agent
+  DATABASE_ADMIN_URL: postgresql+psycopg://postgres:postgres@postgres:5432/trade_agent
+  BROKER_URL: redis://redis:6379/1
+  CLOCK_MODE: system
+  MODEL_MODE: replay
+  MODEL_BASE_URL: ""
+  MODEL_API_KEY: ""
+  EXTERNAL_CALLS_ENABLED: "false"
+  MAX_EXTERNAL_COST_USD_PER_DAY: "0"
+  ALLOW_EXTERNAL_MODEL: "false"
+  OUTBOUND_ENABLED: "false"
+  OUTBOUND_MODE: graph
+  REQUIRE_HUMAN_APPROVAL: "true"
+  FOLLOWUP_ANCHOR: sent
+  DEMO_ROUTES_DISABLED: "true"
+  ENABLE_MCP_READONLY: "false"
+  ENABLE_VECTOR_SEARCH: "true"
+  LOG_BODY: "false"
+  TRACE_CONTENT: "false"
+  METRICS_ENABLED: "true"
+  TRACING_ENABLED: "true"
+  OTLP_ENDPOINT: ""
+  RELEASE_VERSION: v2-integration
+  OIDC_ISSUER: http://oidc-stub:58080
+  OIDC_PROVIDER_URL: http://127.0.0.1:58080
+  OIDC_CLIENT_ID: trade-agent-web
+  OIDC_CLIENT_SECRET: stub-oidc-secret-change-me-123456
+  OIDC_REDIRECT_URI: http://127.0.0.1:8080/auth/oidc/callback
+  OIDC_JIT_PROVISIONING: "false"
+  CURSOR_ENCRYPTION_KEY: integration-cursor-key-0123456789abcdef
+  MCP_TENANT_TOKEN_SECRET: integration-mcp-token-secret-0123456789
+  GRAPH_MAIL_BASE_URL: http://graph-stub:58081
+  GRAPH_MAIL_TOKEN: graph-stub-token-1234567890
+  GRAPH_MAIL_MAILBOX: sales@demo.example
+  ERP_BASE_URL: http://erp-stub:58082
+  ERP_TOKEN: erp-stub-token-1234567890
+  OUTBOUND_RECIPIENT_ALLOWLIST: ""
+  COOKIE_SECURE: "false"
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: trade_agent
+    ports: ["127.0.0.1:55433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U postgres -d trade_agent"], interval: 3s, timeout: 3s, retries: 20}
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:56380:6379"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 2s, retries: 20}
+  oidc-stub:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["uvicorn", "app.v2.oidc_stub:app", "--host", "0.0.0.0", "--port", "58080"]
+    environment: {OIDC_STUB_ISSUER: "http://oidc-stub:58080", OIDC_STUB_REDIRECT_URI: "http://127.0.0.1:8080/auth/oidc/callback", OIDC_STUB_CLIENT_SECRET: "stub-oidc-secret-change-me-123456"}
+    ports: ["127.0.0.1:58080:58080"]
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:58080/health/live')"], interval: 3s, timeout: 3s, retries: 20}
+  graph-stub:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["uvicorn", "app.integrations.graph_stub:app", "--host", "0.0.0.0", "--port", "58081"]
+    environment: {GRAPH_STUB_TOKEN: graph-stub-token-1234567890, GRAPH_STUB_PUBLIC_BASE: "http://graph-stub:58081"}
+    ports: ["127.0.0.1:58081:58081"]
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:58081/health/live')"], interval: 3s, timeout: 3s, retries: 20}
+  erp-stub:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["uvicorn", "app.integrations.erp_stub:app", "--host", "0.0.0.0", "--port", "58082"]
+    environment: {ERP_STUB_TOKEN: erp-stub-token-1234567890}
+    ports: ["127.0.0.1:58082:58082"]
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:58082/health/live')"], interval: 3s, timeout: 3s, retries: 20}
+  migrate:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["sh", "-c", "python -m app migrate && python -c \"import os,psycopg; c=psycopg.connect(os.environ['DATABASE_ADMIN_URL'].replace('postgresql+psycopg://','postgresql://')); c.execute(\\\"ALTER ROLE trade_app LOGIN PASSWORD 'trade_app_dev_password'\\\"); c.commit(); c.close()\""]
+    environment: *api-env
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+  api:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["uvicorn", "app.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+    environment: *api-env
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      oidc-stub: {condition: service_healthy}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health/live')"], interval: 5s, timeout: 4s, retries: 20}
+  worker:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["celery", "-A", "app.worker.celery_app.celery_app", "worker", "-Q", "inbound,agent,knowledge,dispatch,reconcile", "-c", "4", "--loglevel=INFO"]
+    environment: *api-env
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  dispatcher:
+    build: {context: ../.., dockerfile: Dockerfile}
+    command: ["python", "-m", "app.v2.cli", "dispatcher-loop", "--interval", "1"]
+    environment: *api-env
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  web:
+    build: {context: ../.., dockerfile: Dockerfile.web, args: {API_ORIGIN: "http://api:8080"}}
+    environment: {API_ORIGIN: "http://api:8080", NODE_ENV: production}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: ["observability"]
+    volumes: ["../observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:latest
+    profiles: ["observability"]
+    environment: {GF_SECURITY_ADMIN_USER: admin, GF_SECURITY_ADMIN_PASSWORD: local-dev-only, GF_USERS_ALLOW_SIGN_UP: "false"}
+    volumes: ["../observability/grafana/provisioning:/etc/grafana/provisioning:ro", "../observability/grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+    ports: ["127.0.0.1:3001:3000"]
+volumes:
+  pgdata:

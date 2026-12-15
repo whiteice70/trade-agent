@@ -782,6 +782,16 @@ def _apply_and_persist(ctx, db: Session, job: dict, conv: Conversation, contact:
                  "next_action": next_action, "handoff_id": handoff_obj.id if handoff_obj else None,
                  "decision_id": decision.id},
           trace_id=trace_id)
+    try:
+        from ..observability.metrics import observe_inbound_to_next_action
+        from ..v2.events import publish_event
+
+        publish_event(db, tenant_id, "conversation.updated", "conversation", conv.id, version=conv.version,
+                      payload={"stage": stage, "control_mode": control, "next_action": next_action,
+                               "priority_score": score["total"]})
+        observe_inbound_to_next_action(getattr(outcome, "duration_ms", 0) / 1000.0)
+    except Exception:  # noqa: BLE001 - observability/events must never break business processing
+        pass
 
     return {
         "result": "processed",

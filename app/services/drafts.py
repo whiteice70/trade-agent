@@ -27,10 +27,12 @@ def _normalize_sink_mode(ctx, sink_mode: str | None) -> str:
 def _check_protected_facts(draft: Draft, new_content: str, quote: Quote | None) -> None:
     if draft.purpose != "quote_delivery" or quote is None:
         return
-    required = [f"Q{quote.short_no}", quote.sku, str(quote.total_minor)]
     from ..utils import money_str
 
-    required += [quote.currency, money_str(quote.total_minor), money_str(quote.subtotal_minor)]
+    # user-visible protected facts only: quote number, SKU, formatted amounts, currency, validity timestamp.
+    # (integer minor units are an internal representation and never appear in the rendered body)
+    required = [f"Q{quote.short_no}", quote.sku, quote.currency, money_str(quote.total_minor),
+                money_str(quote.subtotal_minor)]
     if quote.expires_at:
         required.append(iso(quote.expires_at))
     missing = [r for r in required if r and r not in new_content]
@@ -218,8 +220,16 @@ def dispatch_draft(ctx, db: Session, draft: Draft, *, content_hash: str | None, 
     draft.status = "QUEUED"
     enqueue_job(db, tenant_id=draft.tenant_id, kind="DELIVER", dedupe_key=f"deliver:{ob.id}", due_at=now,
                 conversation_id=conv.id, payload={"outbox_id": ob.id})
+    from ..integrations.delivery import enrich_dispatch_fields
+
+    enrich_dispatch_fields(ctx, db, draft, ob, conv, contact, actor_id)
     audit(db, draft.tenant_id, actor_id, "outbox.queued", "outbox", ob.id,
           after={"draft_id": draft.id, "idempotency_key": key, "purpose": draft.purpose, "sink_mode": ob.sink_mode,
-                 "base_inbound_seq": ob.base_inbound_seq}, trace_id=trace_id)
+                 "base_inbound_seq": ob.base_inbound_seq, "delivery_status": ob.delivery_status,
+                 "operation_key": ob.operation_key}, trace_id=trace_id)
+    from ..v2.events import publish_event
+
+    publish_event(db, draft.tenant_id, "delivery.queued", "outbox", ob.id,
+                  payload={"status": "queued", "delivery_status": "QUEUED"})
     db.flush()
     return ob, False

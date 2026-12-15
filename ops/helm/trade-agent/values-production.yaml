@@ -1,0 +1,39 @@
+# Production baseline: outbound stays disabled until G3/G4 gates are signed; allowlist empty blocks all sends.
+global: {environment: production}
+api:
+  image: {repository: registry.example.com/trade/trade-agent-api, tag: "", digest: "sha256:REPLACE_WITH_RELEASED_DIGEST", pullPolicy: IfNotPresent}
+  replicaCount: 3
+  env:
+    APP_ENV: production
+    DEMO_ROUTES_ENABLED: "false"
+    AUTH_MODE: oidc
+    DATABASE_URL: postgresql+psycopg://trade_app@prod-db.example.com:5432/trade_prod
+    DATABASE_ADMIN_URL: postgresql+psycopg://postgres@prod-db.example.com:5432/trade_prod
+    BROKER_URL: redis://prod-redis.example.com:6379/1
+    CLOCK_MODE: system
+    MODEL_MODE: rules
+    OUTBOUND_ENABLED: "false"
+    OUTBOUND_MODE: graph
+    REQUIRE_HUMAN_APPROVAL: "true"
+    FOLLOWUP_ANCHOR: sent
+    MAX_EXTERNAL_COST_USD_PER_DAY: "0"
+    ALLOW_EXTERNAL_MODEL: "false"
+    ENABLE_MCP_READONLY: "false"
+    ENABLE_VECTOR_SEARCH: "true"
+    LOG_BODY: "false"
+    TRACE_CONTENT: "false"
+    OIDC_ISSUER: https://idp.example.com
+    OIDC_CLIENT_ID: trade-agent-web
+    OIDC_REDIRECT_URI: https://trade.example.com/auth/oidc/callback
+    OIDC_JIT_PROVISIONING: "false"
+    OIDC_ALLOWED_DOMAINS: example.com
+    GRAPH_MAIL_BASE_URL: https://graph.microsoft.com
+    GRAPH_MAIL_MAILBOX: ""
+    OUTBOUND_RECIPIENT_ALLOWLIST: ""
+    ERP_BASE_URL: ""
+    OTLP_ENDPOINT: http://otel-collector.observability:4318/v1/traces
+    COOKIE_SECURE: "true"
+    RELEASE_VERSION: v2.0.0
+worker: {replicaCount: 3}
+dispatcher: {replicaCount: 2}
+ingress: {enabled: true, host: trade.example.com, tlsSecretName: trade-agent-tls}

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from ..adapters.channel import SinkConflict
 from ..errors import AppError
-from ..models import Contact, Conversation, Draft, Job, Message, Outbox, Quote, SinkReceipt
+from ..models import Contact, Conversation, DeliveryAttempt, Draft, Job, Message, Outbox, Quote, SinkReceipt
 from ..utils import iso, parse_iso
 from . import followups
 from .audit import audit
@@ -21,6 +21,7 @@ def _block_outbox(db: Session, outbox: Outbox, draft: Draft | None, conv: Conver
                   trace_id: str | None, *, cancelled: bool = False) -> None:
     before = {"status": outbox.status}
     outbox.status = "CANCELLED" if cancelled else "BLOCKED"
+    outbox.delivery_status = "CANCELLED" if cancelled else "BLOCKED"
     outbox.blocked_reason = reason
     if draft is not None and draft.status in ("QUEUED", "APPROVED", "PENDING_APPROVAL"):
         draft.status = "CANCELLED"
@@ -93,9 +94,21 @@ def _authorize_send(db: Session, ctx, outbox: Outbox, draft: Draft, quote: Quote
 def _mark_delivered(db: Session, ctx, outbox: Outbox, draft: Draft, conv: Conversation, quote: Quote | None,
                     delivered_at, trace_id: str | None) -> None:
     outbox.status = "SENT"
+    outbox.delivery_status = "SENT"
     outbox.delivered_at = delivered_at
+    outbox.sent_at = delivered_at
+    outbox.accepted_at = outbox.accepted_at or delivered_at
     outbox.receipt_status = "delivered"
     outbox.unknown_reason = None
+    # simulated-channel success maps to SENT only inside local tests/demo; keep an explicit attempt row for the UI
+    if db.query(DeliveryAttempt).filter(DeliveryAttempt.outbox_id == outbox.id).count() == 0:
+        db.add(DeliveryAttempt(
+            tenant_id=outbox.tenant_id, outbox_id=outbox.id, attempt_no=1,
+            operation_key=outbox.operation_key or outbox.idempotency_key, status="SENT",
+            result_source="simulated_sink_receipt", request_hash=outbox.payload_hash,
+            accepted_at=outbox.accepted_at, sent_at=delivered_at, delivered_at=delivered_at,
+            provider_response={"channel": "local_sink", "simulated": True},
+        ))
     draft.status = "SENT"
     payload = outbox.payload or {}
     exists = db.query(Message).filter(
@@ -151,6 +164,13 @@ def _mark_delivered(db: Session, ctx, outbox: Outbox, draft: Draft, conv: Conver
     elif outbox.purpose == "followup_2":
         audit(db, outbox.tenant_id, "system", "followup.delivered", "quote", outbox.quote_id,
               after={"step": 2, "delivered_at": iso(delivered_at), "sequence_complete": True}, trace_id=trace_id)
+    try:
+        from ..v2.events import publish_event
+
+        publish_event(db, outbox.tenant_id, "delivery.sent", "outbox", outbox.id, version=conv.version,
+                      payload={"delivery_status": outbox.delivery_status or "SENT", "stage": conv.stage})
+    except Exception:  # noqa: BLE001
+        pass
     # inbound arrived while message was in flight: keep delivery fact, warn human
     if conv.last_inbound_seq > outbox.base_inbound_seq:
         add_notice(db, outbox.tenant_id, conv.id, conv.owner_id, "manual_reminder",
@@ -236,6 +256,7 @@ def process_deliver_job(ctx, job: dict, trace_id: str | None = None) -> dict:
         if call_error is not None:
             # cannot know whether the receiver accepted it: mark UNKNOWN, never blind-retry
             ob.status = "UNKNOWN"
+            ob.delivery_status = "UNKNOWN"
             ob.unknown_reason = "CHANNEL_ERROR"
             ob.receipt_status = "unknown"
             if draft is not None:
@@ -261,6 +282,8 @@ def process_deliver_job(ctx, job: dict, trace_id: str | None = None) -> dict:
             return {"result": "delivered", "outbox_id": ob.id, "delivered_at": iso(delivered_at)}
         if outcome == "failed":
             ob.status = "FAILED"
+            ob.delivery_status = "FAILED"
+            ob.failed_at = now2
             ob.receipt_status = "failed"
             ob.unknown_reason = "EXPLICIT_FAILURE"
             if draft is not None:
@@ -276,6 +299,7 @@ def process_deliver_job(ctx, job: dict, trace_id: str | None = None) -> dict:
             return {"result": "failed", "outbox_id": ob.id}
         # timeout: receiver may or may not have accepted
         ob.status = "UNKNOWN"
+        ob.delivery_status = "UNKNOWN"
         ob.receipt_status = "unknown"
         ob.unknown_reason = "ACCEPT_THEN_TIMEOUT" if mode == "accept_then_timeout" else "NO_RECEIPT_TIMEOUT"
         if draft is not None:

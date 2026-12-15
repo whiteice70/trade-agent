@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: trade-agent-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8080"]
+  - job_name: trade-agent-worker
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["worker-metrics:9100"]
+rule_files:
+  - /etc/prometheus/alerts.yml

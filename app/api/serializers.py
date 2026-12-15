@@ -98,6 +98,8 @@ def outbox_dict(o: Outbox) -> dict:
         "delivered_at": iso(o.delivered_at), "receipt_status": o.receipt_status, "unknown_reason": o.unknown_reason,
         "blocked_reason": o.blocked_reason, "base_inbound_seq": o.base_inbound_seq, "dispatched_by": o.dispatched_by,
         "reconcilable": o.status == "UNKNOWN", "created_at": iso(o.created_at), "updated_at": iso(o.updated_at),
+        "delivery_status": o.delivery_status, "operation_key": o.operation_key, "accepted_at": iso(o.accepted_at),
+        "sent_at": iso(o.sent_at),
     }
 
 
@@ -182,8 +184,9 @@ def conv_summary(db: Session, conv: Conversation, now: datetime | None = None) -
 
 
 def requirement_evidence(db: Session, conversation_id: str) -> list[dict]:
+    order_col = text("insert_seq") if (db.bind is not None and db.bind.dialect.name == "postgresql") else text("rowid")
     rows = (db.query(FieldEvidence).filter(FieldEvidence.conversation_id == conversation_id)
-            .order_by(text("rowid")).all())
+            .order_by(order_col).all())
     seq_by_msg = {}
     msg_ids = {r.message_id for r in rows if r.message_id}
     if msg_ids:
