@@ -55,14 +55,11 @@ python -m app serve --host 127.0.0.1 --port 8080
 python -m app smoke --base-url http://127.0.0.1:8080
 ```
 
-## 5. GitHub 同步状态（2026-12-15）
+## 5. GitHub 同步状态（2026-12-15 已同步）
 
-- 本地仓库已初始化并提交：分支 `main`，提交 `feat: TradeDesk Agent local harness (M0-M5)`；远端 `origin = git@github-cp:whiteice70/trade-agent.git`（复用本机 `~/.ssh/config` 的 `github-cp` 别名）。
-- **当前阻塞**：SSH 密钥认证成功（`Hi whiteice70!`），但 `whiteice70/trade-agent` 仓库尚不存在；本机 HTTPS 凭据管理器保存的 40 位 token 调用 GitHub API 返回 `Bad credentials`，无法通过 API 自动创建仓库。
-- 解除方式（任选其一）：
-  1. 在 GitHub 网页为 `whiteice70` 创建一个空的 `trade-agent` 仓库（不要初始化 README/license），然后在本机执行 `cd E://Study//12_15//trade-agent && git push -u origin main`（或让助手继续推送）；
-  2. 提供一个有 `repo` 权限的有效 GitHub PAT，由助手调用 API 创建仓库（建议私有）并推送。
-- 推送完成后请把本段改为已同步的仓库地址与提交哈希。
+- 仓库地址：`https://github.com/whiteice70/trade-agent`（`git@github-cp:whiteice70/trade-agent.git` 仅本机 SSH 别名）。
+- 分支 `main` 已推送并与 `origin/main` 建立跟踪；完整 M0–M5 代码、测试、报告与截图均已同步。
+- 拉取到其他机器：`git clone https://github.com/whiteice70/trade-agent.git && cd trade-agent && python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.lock && python -m app migrate && python -m app seed --dataset trade_demo && python -m app serve`（macOS/Linux 将 `.venv/Scripts/python` 换为 `.venv/bin/python`）。
 
 ## 6. 交接清单（对照任务书第 20 节）
 
