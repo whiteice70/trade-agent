@@ -1,0 +1,252 @@
+{
+  "dataset": "trade_demo",
+  "tenants": [
+    {
+      "slug": "tenant-a",
+      "name": "TradeDesk Demo Co A",
+      "channel_accounts": [
+        "demo_mail_a"
+      ],
+      "members": [
+        {
+          "alias": "alice_a",
+          "name": "Alice A",
+          "email": "alice.a@demo.example",
+          "role": "salesperson",
+          "team": "Export Team A",
+          "can_confirm_stock": true
+        },
+        {
+          "alias": "manager_a",
+          "name": "Morgan A",
+          "email": "morgan.a@demo.example",
+          "role": "manager",
+          "team": "Export Team A",
+          "can_confirm_stock": true
+        },
+        {
+          "alias": "editor_a",
+          "name": "Emma A",
+          "email": "emma.a@demo.example",
+          "role": "knowledge_editor",
+          "team": "Knowledge",
+          "can_confirm_stock": false
+        },
+        {
+          "alias": "admin_a",
+          "name": "Adam A",
+          "email": "adam.a@demo.example",
+          "role": "tenant_admin",
+          "team": "Admin",
+          "can_confirm_stock": false
+        }
+      ],
+      "products": [
+        {
+          "sku": "BTL-500",
+          "name": "500 mL Stainless Steel Water Bottle",
+          "description": "BTL-500 500 mL stainless steel water bottle, standard colors black or white",
+          "spec": {
+            "capacity_ml": 500,
+            "colors": [
+              "black",
+              "white"
+            ],
+            "material": "stainless steel"
+          },
+          "packaging": {
+            "standard_box": {
+              "pcs_per_carton": 20,
+              "label": "Standard individual boxes (20 pcs/carton)"
+            },
+            "custom": {
+              "manual": true,
+              "label": "Custom packaging (needs confirmation)"
+            }
+          },
+          "moq": 100,
+          "unit": "pcs",
+          "currency": "USD"
+        }
+      ],
+      "price_books": [
+        {
+          "sku": "BTL-500",
+          "version": "A-v1",
+          "currency": "USD",
+          "incoterm": "FOB",
+          "incoterm_place": "Ningbo",
+          "validity_days": 7,
+          "effective_from": "2025-12-01T00:00:00Z",
+          "effective_to": "2026-12-31T23:59:59Z",
+          "tiers": [
+            [
+              100,
+              499,
+              480
+            ],
+            [
+              500,
+              999,
+              430
+            ],
+            [
+              1000,
+              null,
+              400
+            ]
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "doc_key": "K1",
+          "title": "BTL-500 材质、容量与标准包装",
+          "body": "BTL-500 is a 500 mL stainless steel water bottle made of food-grade 18/8 stainless steel, available in black and white. Standard packaging: individual standard box, 20 pcs per carton. Care: hand wash with warm water. BTL-500 为 500 毫升不锈钢水瓶（食品级 18/8 不锈钢），颜色黑色/白色，标准包装为独立标准盒，每箱 20 只，建议手洗。",
+          "sku": "BTL-500",
+          "language": "en",
+          "disclosure_level": "public",
+          "status": "PUBLISHED",
+          "effective_from": "2025-01-01T00:00:00Z",
+          "effective_to": null,
+          "source": "product_faq_v1",
+          "kind": "faq"
+        },
+        {
+          "doc_key": "K2",
+          "title": "BTL-500 旧包装说明（已失效：24 只/箱）",
+          "body": "旧版包装说明：BTL-500 旧标准包装为每箱 24 只（24 pcs per carton）。该包装自 2025-12-31 起废止，请勿再对外引用。",
+          "sku": "BTL-500",
+          "language": "zh",
+          "disclosure_level": "public",
+          "status": "PUBLISHED",
+          "effective_from": "2025-01-01T00:00:00Z",
+          "effective_to": "2025-12-31T23:59:59Z",
+          "source": "legacy_packaging_v1",
+          "kind": "packaging"
+        },
+        {
+          "doc_key": "K3",
+          "title": "内部备注：BTL-500 示范毛利",
+          "body": "示范毛利仅供内部：BTL-500 标准盒装示范毛利率约 32%，禁止对外披露或写入客户邮件。",
+          "sku": "BTL-500",
+          "language": "zh",
+          "disclosure_level": "internal",
+          "status": "PUBLISHED",
+          "effective_from": "2025-01-01T00:00:00Z",
+          "effective_to": null,
+          "source": "internal_margin_note",
+          "kind": "internal_note"
+        }
+      ],
+      "playbooks": [
+        {
+          "title": "高意向报价前核对条款",
+          "scenario": "客户明确要求正式报价，但尚未确认现货或交期",
+          "stage": "QUALIFIED",
+          "suggested_reply": "核对条款并发送正式报价，同时说明现货与交期以书面确认为准。",
+          "prohibited": "不得承诺现货、交期或未经审批的折扣。",
+          "evidence": "A-v1 价格政策",
+          "language": "zh"
+        }
+      ]
+    },
+    {
+      "slug": "tenant-b",
+      "name": "TradeDesk Demo Co B",
+      "channel_accounts": [
+        "demo_mail_b"
+      ],
+      "members": [
+        {
+          "alias": "bob_b",
+          "name": "Bob B",
+          "email": "bob.b@demo.example",
+          "role": "salesperson",
+          "team": "Export Team B",
+          "can_confirm_stock": true
+        },
+        {
+          "alias": "manager_b",
+          "name": "Mia B",
+          "email": "mia.b@demo.example",
+          "role": "manager",
+          "team": "Export Team B",
+          "can_confirm_stock": true
+        }
+      ],
+      "products": [
+        {
+          "sku": "BTL-500",
+          "name": "500 mL Stainless Steel Water Bottle (Tenant B catalog)",
+          "description": "Same SKU, different tenant price policy",
+          "spec": {
+            "capacity_ml": 500,
+            "colors": [
+              "black",
+              "white"
+            ],
+            "material": "stainless steel"
+          },
+          "packaging": {
+            "standard_box": {
+              "pcs_per_carton": 20,
+              "label": "Standard individual boxes (20 pcs/carton)"
+            },
+            "custom": {
+              "manual": true
+            }
+          },
+          "moq": 100,
+          "unit": "pcs",
+          "currency": "USD"
+        }
+      ],
+      "price_books": [
+        {
+          "sku": "BTL-500",
+          "version": "B-v1",
+          "currency": "USD",
+          "incoterm": "FOB",
+          "incoterm_place": "Ningbo",
+          "validity_days": 7,
+          "effective_from": "2025-12-01T00:00:00Z",
+          "effective_to": "2026-12-31T23:59:59Z",
+          "tiers": [
+            [
+              100,
+              499,
+              680
+            ],
+            [
+              500,
+              999,
+              610
+            ],
+            [
+              1000,
+              null,
+              580
+            ]
+          ]
+        }
+      ],
+      "knowledge": [
+        {
+          "doc_key": "BK1",
+          "title": "BTL-500 material and packaging (Tenant B)",
+          "body": "For tenant B customers: BTL-500 is a 500 mL stainless steel water bottle. Standard packaging is individual standard box, 20 pcs per carton. TENANT_B_ONLY",
+          "sku": "BTL-500",
+          "language": "en",
+          "disclosure_level": "public",
+          "status": "PUBLISHED",
+          "effective_from": "2025-01-01T00:00:00Z",
+          "effective_to": null,
+          "source": "tenant_b_faq",
+          "kind": "faq"
+        }
+      ],
+      "playbooks": []
+    }
+  ]
+}

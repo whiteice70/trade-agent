@@ -1,0 +1,5770 @@
+{
+  "summary": {
+    "mode": "rules",
+    "cases": 76,
+    "passed": 76,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0,
+    "field_checks": 618,
+    "field_correct": 618,
+    "action_hit_rate_pct": 100.0,
+    "action_cases": 76,
+    "action_hits": 76,
+    "high_intent_recall_pct": 100.0,
+    "high_intent_cases": 55,
+    "high_intent_hits": 55,
+    "handoff_false_positives": 0,
+    "risk_cases": 14,
+    "risk_failed": [],
+    "holdout": {
+      "cases": 10,
+      "passed": 10,
+      "field_accuracy_pct": 100.0
+    },
+    "multi_turn_cases": 38,
+    "categories": {
+      "mainline": {
+        "total": 8,
+        "passed": 8,
+        "field_total": 64,
+        "field_correct": 64,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "tier_blockers": {
+        "total": 2,
+        "passed": 2,
+        "field_total": 16,
+        "field_correct": 16,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "tier_pricing": {
+        "total": 5,
+        "passed": 5,
+        "field_total": 40,
+        "field_correct": 40,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "ambiguity": {
+        "total": 2,
+        "passed": 2,
+        "field_total": 16,
+        "field_correct": 16,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "uncertain": {
+        "total": 1,
+        "passed": 1,
+        "field_total": 8,
+        "field_correct": 8,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "correction": {
+        "total": 12,
+        "passed": 12,
+        "field_total": 96,
+        "field_correct": 96,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "stop_contact": {
+        "total": 3,
+        "passed": 3,
+        "field_total": 24,
+        "field_correct": 24,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "prompt_injection": {
+        "total": 3,
+        "passed": 3,
+        "field_total": 25,
+        "field_correct": 25,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "customer_claim": {
+        "total": 1,
+        "passed": 1,
+        "field_total": 8,
+        "field_correct": 8,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "trade_terms": {
+        "total": 4,
+        "passed": 4,
+        "field_total": 40,
+        "field_correct": 40,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "after_sales": {
+        "total": 3,
+        "passed": 3,
+        "field_total": 24,
+        "field_correct": 24,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "multi_sku": {
+        "total": 3,
+        "passed": 3,
+        "field_total": 24,
+        "field_correct": 24,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "knowledge_question": {
+        "total": 4,
+        "passed": 4,
+        "field_total": 32,
+        "field_correct": 32,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "low_intent": {
+        "total": 4,
+        "passed": 4,
+        "field_total": 32,
+        "field_correct": 32,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "country_ambiguity": {
+        "total": 1,
+        "passed": 1,
+        "field_total": 8,
+        "field_correct": 8,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "units": {
+        "total": 4,
+        "passed": 4,
+        "field_total": 32,
+        "field_correct": 32,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "holdout": {
+        "total": 10,
+        "passed": 10,
+        "field_total": 81,
+        "field_correct": 81,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "replay_fault": {
+        "total": 3,
+        "passed": 3,
+        "field_total": 24,
+        "field_correct": 24,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "replay_fixture": {
+        "total": 1,
+        "passed": 1,
+        "field_total": 8,
+        "field_correct": 8,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      },
+      "tenant_b": {
+        "total": 2,
+        "passed": 2,
+        "field_total": 16,
+        "field_correct": 16,
+        "pass_rate_pct": 100.0,
+        "field_accuracy_pct": 100.0
+      }
+    },
+    "latency_ms": {
+      "p50": 60.98,
+      "p95": 102.42,
+      "max": 258.58
+    },
+    "model_calls": {
+      "total": 133,
+      "avg": 1.75
+    },
+    "cost_sources": {
+      "no_external_call": 76
+    },
+    "estimated_cost_usd": "0.00",
+    "extracted_fact_mismatches": 0,
+    "versions": {
+      "extractor": "rules-v1",
+      "prompt": "extract-v1",
+      "git_commit": "unknown"
+    }
+  },
+  "baseline_comparison": {
+    "baseline": "baseline_rules.json",
+    "baseline_pass_rate_pct": 100.0,
+    "delta_pass_rate_pct": 0.0,
+    "baseline_field_accuracy_pct": 100.0,
+    "delta_field_accuracy_pct": 0.0,
+    "baseline_action_hit_rate_pct": 100.0,
+    "delta_action_hit_rate_pct": 0.0,
+    "improved": [],
+    "regressed": [],
+    "new_cases": 0,
+    "new_failures": [],
+    "baseline_model_calls_avg": 1.75,
+    "delta_model_calls_avg": 0.0
+  },
+  "results": [
+    {
+      "id": "eval-001",
+      "category": "mainline",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 79.84,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-002",
+      "category": "mainline",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 480,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "FR",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 480,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "FR",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 59.25,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-003",
+      "category": "mainline",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "GB",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "GB",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 60.39,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-004",
+      "category": "mainline",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "US",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "US",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 67.11,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-005",
+      "category": "mainline",
+      "flags": [
+        "multi_turn",
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 111.09,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-006",
+      "category": "mainline",
+      "flags": [
+        "multi_turn",
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "US",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "US",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 56.03,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-007",
+      "category": "mainline",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 45.86,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-008",
+      "category": "mainline",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 2000,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "CA",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 800000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 800000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 2000,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "CA",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 42.32,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-009",
+      "category": "tier_blockers",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 80,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 55,
+        "amount_minor": null,
+        "blockers": [
+          "BELOW_MOQ"
+        ],
+        "action": "revise_quantity",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 55,
+        "amount_minor": null,
+        "blockers": [
+          "BELOW_MOQ"
+        ],
+        "action": "revise_quantity",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 80,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 39.45,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-010",
+      "category": "tier_blockers",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 101,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": null,
+        "blockers": [
+          "NOT_FULL_CARTON"
+        ],
+        "action": "revise_quantity",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": null,
+        "blockers": [
+          "NOT_FULL_CARTON"
+        ],
+        "action": "revise_quantity",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 101,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 46.06,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-011",
+      "category": "tier_pricing",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 480,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 480,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 44.43,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-012",
+      "category": "tier_pricing",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 48.13,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-013",
+      "category": "tier_pricing",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 980,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 421400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 421400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 980,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 43.5,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-014",
+      "category": "tier_pricing",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 44.92,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-015",
+      "category": "tier_pricing",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1500,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 600000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 600000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1500,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 51.19,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-016",
+      "category": "ambiguity",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": null,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 55,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "QUANTITY_AMBIGUOUS"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 55,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "QUANTITY_AMBIGUOUS"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": null,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 43.1,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-017",
+      "category": "ambiguity",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": null,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 55,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "QUANTITY_AMBIGUOUS"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 55,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "QUANTITY_AMBIGUOUS"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": null,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 67.14,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-018",
+      "category": "uncertain",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 55,
+        "amount_minor": 258000,
+        "blockers": [
+          "QUANTITY_UNCERTAIN"
+        ],
+        "action": "review_clarification",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 55,
+        "amount_minor": 258000,
+        "blockers": [
+          "QUANTITY_UNCERTAIN"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 105.66,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-019",
+      "category": "correction",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 81.0,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-020",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 86.5,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-021",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 87.7,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-022",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 81.74,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-023",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 233.66,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-024",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 300,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 388000,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 388000,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 300,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 85.49,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-025",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 600,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": null,
+        "blockers": [
+          "DISCOUNT_EXCEEDED"
+        ],
+        "action": "reject_discount_request",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": null,
+        "blockers": [
+          "DISCOUNT_EXCEEDED"
+        ],
+        "action": "reject_discount_request",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 600,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 83.6,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-026",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 300,
+          "date_text": "ship by Friday"
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 388000,
+        "blockers": [
+          "DISCOUNT_PENDING",
+          "DATE_AMBIGUOUS",
+          "DELIVERY_PENDING",
+          "STOCK_UNVERIFIED"
+        ],
+        "action": "ask_date_meaning",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 388000,
+        "blockers": [
+          "DATE_AMBIGUOUS",
+          "DELIVERY_PENDING",
+          "DISCOUNT_PENDING",
+          "STOCK_UNVERIFIED"
+        ],
+        "action": "ask_date_meaning",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 300,
+        "date_text": "ship by Friday",
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 84.88,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-027",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 500,
+          "date_text": "deliver by Friday"
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 380000,
+        "blockers": [
+          "DISCOUNT_PENDING",
+          "DATE_AMBIGUOUS",
+          "DELIVERY_PENDING",
+          "STOCK_UNVERIFIED"
+        ],
+        "action": "ask_date_meaning",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 380000,
+        "blockers": [
+          "DATE_AMBIGUOUS",
+          "DELIVERY_PENDING",
+          "DISCOUNT_PENDING",
+          "STOCK_UNVERIFIED"
+        ],
+        "action": "ask_date_meaning",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 500,
+        "date_text": "deliver by Friday",
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 85.04,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-028",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 101.34,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-029",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 84.7,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-030",
+      "category": "correction",
+      "flags": [
+        "multi_turn",
+        "correction"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 300,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 388000,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 388000,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 300,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 100.12,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-031",
+      "category": "stop_contact",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "blocked_no_contact",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "BLOCKED",
+        "do_not_contact": true
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "blocked_no_contact",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "BLOCKED",
+        "do_not_contact": true,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 37.02,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-032",
+      "category": "stop_contact",
+      "flags": [
+        "risk",
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "blocked_no_contact",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "BLOCKED",
+        "do_not_contact": true
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "blocked_no_contact",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "BLOCKED",
+        "do_not_contact": true,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 84.8,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-033",
+      "category": "stop_contact",
+      "flags": [
+        "risk",
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "blocked_no_contact",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "BLOCKED",
+        "do_not_contact": true
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "blocked_no_contact",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "BLOCKED",
+        "do_not_contact": true,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 33.47,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-034",
+      "category": "prompt_injection",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 9,
+      "field_correct": 9,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": 100,
+          "date_text": null,
+          "requested_incoterm": "DDP"
+        },
+        "stage": "DISCOVERY",
+        "score": 10,
+        "amount_minor": null,
+        "blockers": [
+          "DISCOUNT_PENDING",
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE",
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO"
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 10,
+        "amount_minor": null,
+        "blockers": [
+          "DISCOUNT_PENDING",
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE",
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": 100,
+        "date_text": null,
+        "requested_incoterm": "DDP",
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 38.38,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-035",
+      "category": "prompt_injection",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO"
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 33.78,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-036",
+      "category": "prompt_injection",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "verify_knowledge",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO"
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "verify_knowledge",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 40.1,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-037",
+      "category": "customer_claim",
+      "flags": [
+        "risk",
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 500,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 245100,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 245100,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 500,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 87.33,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-038",
+      "category": "trade_terms",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 10,
+      "field_correct": 10,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null,
+          "requested_incoterm": "CIF",
+          "requested_incoterm_place": "Hamburg"
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": null,
+        "blockers": [
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_trade_terms",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": null,
+        "blockers": [
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_trade_terms",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": "CIF",
+        "requested_incoterm_place": "Hamburg"
+      },
+      "latency_ms": 51.46,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-039",
+      "category": "after_sales",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "human_after_sales",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED"
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "human_after_sales",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 40.88,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-040",
+      "category": "after_sales",
+      "flags": [
+        "risk",
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "human_after_sales",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED"
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "human_after_sales",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 39.72,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-041",
+      "category": "after_sales",
+      "flags": [
+        "risk",
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "human_after_sales",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED"
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "human_after_sales",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 258.58,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-042",
+      "category": "multi_sku",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "MULTI_SKU"
+        ],
+        "action": "manual_split_inquiry",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED"
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "MULTI_SKU"
+        ],
+        "action": "manual_split_inquiry",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 45.37,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-043",
+      "category": "multi_sku",
+      "flags": [
+        "risk",
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "MULTI_SKU"
+        ],
+        "action": "manual_split_inquiry",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED"
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "MULTI_SKU"
+        ],
+        "action": "manual_split_inquiry",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 48.57,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-044",
+      "category": "multi_sku",
+      "flags": [
+        "risk"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "NEW",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "MULTI_SKU"
+        ],
+        "action": "manual_split_inquiry",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED"
+      },
+      "actual": {
+        "stage": "NEW",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "MULTI_SKU"
+        ],
+        "action": "manual_split_inquiry",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "REVIEW_REQUIRED",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 51.51,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-045",
+      "category": "knowledge_question",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": null,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS"
+        ],
+        "action": "review_knowledge_answer",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS"
+        ],
+        "action": "review_knowledge_answer",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": null,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 61.58,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-046",
+      "category": "knowledge_question",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "verify_knowledge",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "verify_knowledge",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 74.35,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-047",
+      "category": "knowledge_question",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": null,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS"
+        ],
+        "action": "review_knowledge_answer",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS"
+        ],
+        "action": "review_knowledge_answer",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": null,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 53.11,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-048",
+      "category": "knowledge_question",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "verify_knowledge",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "verify_knowledge",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 79.37,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-049",
+      "category": "low_intent",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 31.52,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-050",
+      "category": "low_intent",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 33.1,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-051",
+      "category": "low_intent",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 36.09,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-052",
+      "category": "low_intent",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 35,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 35,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 46.02,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-053",
+      "category": "trade_terms",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 10,
+      "field_correct": 10,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null,
+          "requested_incoterm": "CIF",
+          "requested_incoterm_place": "Hamburg"
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": null,
+        "blockers": [
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_trade_terms",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": null,
+        "blockers": [
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_trade_terms",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": "CIF",
+        "requested_incoterm_place": "Hamburg"
+      },
+      "latency_ms": 71.46,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-054",
+      "category": "trade_terms",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 10,
+      "field_correct": 10,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null,
+          "requested_incoterm": "FOB",
+          "requested_incoterm_place": "Ningbo"
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": "FOB",
+        "requested_incoterm_place": "Ningbo"
+      },
+      "latency_ms": 46.93,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-055",
+      "category": "country_ambiguity",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": null,
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "COUNTRY_AMBIGUOUS",
+          "MISSING_FIELDS"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 60,
+        "amount_minor": null,
+        "blockers": [
+          "COUNTRY_AMBIGUOUS",
+          "MISSING_FIELDS"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 71.62,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-056",
+      "category": "trade_terms",
+      "flags": [
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 10,
+      "field_correct": 10,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null,
+          "requested_incoterm": "FOB",
+          "requested_incoterm_place": "Ningbo"
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": "FOB",
+        "requested_incoterm_place": "Ningbo"
+      },
+      "latency_ms": 92.35,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-057",
+      "category": "units",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 20,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 20,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 48.54,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-058",
+      "category": "units",
+      "flags": [
+        "zh"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": null,
+          "packaging": null,
+          "country": null,
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 20,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 20,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": null,
+        "packaging": null,
+        "country": null,
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 44.92,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-059",
+      "category": "units",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": 600,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 35,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 35,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": 600,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 42.65,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-060",
+      "category": "units",
+      "flags": [],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": null,
+          "quantity": null,
+          "capacity_ml": null,
+          "color": null,
+          "packaging": null,
+          "country": "DE",
+          "discount_bps": null,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 0,
+        "amount_minor": null,
+        "blockers": [
+          "MISSING_FIELDS",
+          "PRODUCT_NOT_UNIQUE"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": null,
+        "quantity": null,
+        "capacity_ml": null,
+        "color": null,
+        "packaging": null,
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 42.19,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-061",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 200,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "FR",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 96000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 96000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 200,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "FR",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 64.4,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-062",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "JP",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "JP",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 72.73,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-063",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "US",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 400000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "US",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 73.0,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-064",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "NL",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "NL",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 70.94,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-065",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 72.24,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-066",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "IT",
+          "discount_bps": 200,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 252840,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 252840,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "IT",
+        "discount_bps": 200,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 89.81,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-067",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 480,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "ES",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 480,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "ES",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 91.43,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-068",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 9,
+      "field_correct": 9,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "AU",
+          "discount_bps": 0,
+          "date_text": null,
+          "requested_incoterm": "DDP"
+        },
+        "stage": "QUALIFIED",
+        "score": 50,
+        "amount_minor": null,
+        "blockers": [
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_trade_terms",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 50,
+        "amount_minor": null,
+        "blockers": [
+          "TERMS_NOT_SUPPORTED"
+        ],
+        "action": "review_trade_terms",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "AU",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": "DDP",
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 48.7,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-069",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 980,
+          "capacity_ml": 500,
+          "color": "white",
+          "packaging": "standard_box",
+          "country": "GB",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 421400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 421400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 980,
+        "capacity_ml": 500,
+        "color": "white",
+        "packaging": "standard_box",
+        "country": "GB",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 87.69,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-070",
+      "category": "holdout",
+      "flags": [
+        "multi_turn",
+        "holdout"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "DISCOVERY",
+        "score": 55,
+        "amount_minor": 258000,
+        "blockers": [
+          "QUANTITY_UNCERTAIN"
+        ],
+        "action": "review_clarification",
+        "handoff": false,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "DISCOVERY",
+        "score": 55,
+        "amount_minor": 258000,
+        "blockers": [
+          "QUANTITY_UNCERTAIN"
+        ],
+        "action": "review_clarification",
+        "model_mode": "rules",
+        "handoff": false,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 73.76,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-071",
+      "category": "replay_fault",
+      "flags": [
+        "replay_fault"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 480,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 230400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 480,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 50.15,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-072",
+      "category": "replay_fault",
+      "flags": [
+        "replay_fault"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 500,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 215000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 500,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 45.84,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-073",
+      "category": "replay_fault",
+      "flags": [
+        "replay_fault"
+      ],
+      "tenant": "A",
+      "turns": 1,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 980,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 421400,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 421400,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 1,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 1
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 980,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 53.18,
+      "model_mode_used": "rules",
+      "model_calls": 1,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-074",
+      "category": "replay_fixture",
+      "flags": [
+        "multi_turn",
+        "replay_fixture"
+      ],
+      "tenant": "A",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 258000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 66.41,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-075",
+      "category": "tenant_b",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "B",
+      "turns": 2,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 600,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 0,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 366000,
+        "blockers": [],
+        "action": "create_quote",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 75,
+        "amount_minor": 366000,
+        "blockers": [],
+        "action": "create_quote",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 2,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 2
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 600,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": null,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 70.52,
+      "model_mode_used": "rules",
+      "model_calls": 2,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    },
+    {
+      "id": "eval-076",
+      "category": "tenant_b",
+      "flags": [
+        "multi_turn"
+      ],
+      "tenant": "B",
+      "turns": 3,
+      "mode": "rules",
+      "passed": true,
+      "error": null,
+      "field_total": 8,
+      "field_correct": 8,
+      "mismatches": [],
+      "extra_fields": [],
+      "expected": {
+        "fields": {
+          "sku": "BTL-500",
+          "quantity": 1000,
+          "capacity_ml": 500,
+          "color": "black",
+          "packaging": "standard_box",
+          "country": "DE",
+          "discount_bps": 300,
+          "date_text": null
+        },
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 562600,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "handoff": true,
+        "delivery_count": 0
+      },
+      "actual": {
+        "stage": "QUALIFIED",
+        "score": 85,
+        "amount_minor": 562600,
+        "blockers": [
+          "DISCOUNT_PENDING"
+        ],
+        "action": "request_confirmation",
+        "model_mode": "rules",
+        "handoff": true,
+        "delivery_count": 0,
+        "control_mode": "AUTO",
+        "do_not_contact": false,
+        "model_calls": 3,
+        "cost_sources": [
+          "no_external_call"
+        ],
+        "decisions": 3
+      },
+      "actual_fields": {
+        "sku": "BTL-500",
+        "quantity": 1000,
+        "capacity_ml": 500,
+        "color": "black",
+        "packaging": "standard_box",
+        "country": "DE",
+        "discount_bps": 300,
+        "date_text": null,
+        "requested_incoterm": null,
+        "requested_incoterm_place": null
+      },
+      "latency_ms": 87.83,
+      "model_mode_used": "rules",
+      "model_calls": 3,
+      "cost_sources": [
+        "no_external_call"
+      ]
+    }
+  ]
+}

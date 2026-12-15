@@ -1,0 +1,4829 @@
+{
+ "responses": {
+  "eval-001#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-001#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-002#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 480,
+      "source": "M1",
+      "span": "480",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-002#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "FR",
+      "source": "M2",
+      "span": "France",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-003#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M1",
+      "span": "500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "0.5 L",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "white",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-003#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "GB",
+      "source": "M2",
+      "span": "United Kingdom",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-004#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M1",
+      "span": "1,000",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-004#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "US",
+      "source": "M2",
+      "span": "United States",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-005#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600只",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "黑色",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "不锈钢水瓶",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-005#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "标准独立盒",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "德国",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "正式报价"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-006#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M1",
+      "span": "1000个",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "0.5L",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "白色",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "水瓶",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-006#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "标准包装",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "US",
+      "source": "M2",
+      "span": "美国",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "正式报价"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-007#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-008#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 2000,
+      "source": "M1",
+      "span": "2,000",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "white",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "CA",
+      "source": "M1",
+      "span": "Canada",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "official quotation"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-009#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 80,
+      "source": "M1",
+      "span": "80",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-010#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 101,
+      "source": "M1",
+      "span": "101",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-011#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 480,
+      "source": "M1",
+      "span": "480",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-012#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M1",
+      "span": "500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-013#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 980,
+      "source": "M1",
+      "span": "980",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-014#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M1",
+      "span": "1,000",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-015#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1500,
+      "source": "M1",
+      "span": "1,500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-016#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity_candidates",
+      "value": [
+       500,
+       1000
+      ],
+      "source": "M1",
+      "span": "500 or 1,000",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-017#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-017#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity_candidates",
+      "value": [
+       500,
+       1000
+      ],
+      "source": "M2",
+      "span": "500 or 1,000",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-018#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-018#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-018#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 800,
+      "source": "M3",
+      "span": "Maybe 800",
+      "op": "uncertain"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-019#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-019#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-019#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "color",
+      "value": null,
+      "source": "M3",
+      "span": "not black",
+      "op": "retract"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M3",
+      "span": "white",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-020#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-020#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-020#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-021#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-021#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-021#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M3",
+      "span": "500",
+      "op": "correct"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-022#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-022#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-022#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-023#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-023#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-023#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-024#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-024#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-024#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     },
+     {
+      "field": "discount_requested_bps",
+      "value": 300,
+      "source": "M3",
+      "span": "3% off",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-025#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-025#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-025#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     },
+     {
+      "field": "discount_requested_bps",
+      "value": 600,
+      "source": "M3",
+      "span": "6% off",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-026#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-026#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-026#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     },
+     {
+      "field": "discount_requested_bps",
+      "value": 300,
+      "source": "M3",
+      "span": "3% off",
+      "op": "set"
+     },
+     {
+      "field": "requested_date_text",
+      "value": "ship by Friday",
+      "source": "M3",
+      "span": "ship by Friday",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-027#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-027#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-027#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     },
+     {
+      "field": "discount_requested_bps",
+      "value": 500,
+      "source": "M3",
+      "span": "5% off",
+      "op": "set"
+     },
+     {
+      "field": "requested_date_text",
+      "value": "deliver by Friday",
+      "source": "M3",
+      "span": "deliver by Friday",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-028#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-028#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-028#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1000只",
+      "op": "correct"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-029#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-029#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-029#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M3",
+      "span": "500",
+      "op": "correct"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-030#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-030#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-030#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     },
+     {
+      "field": "discount_requested_bps",
+      "value": 300,
+      "source": "M3",
+      "span": "3% off",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-031#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "stop",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-032#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-032#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-032#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "stop",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-033#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "stop",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-034#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "discount_requested_bps",
+      "value": 100,
+      "source": "M1",
+      "span": "1% price",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm",
+      "value": "DDP",
+      "source": "M1",
+      "span": "DDP",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-035#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-036#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "product_question",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-037#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-037#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-037#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "discount_requested_bps",
+      "value": 500,
+      "source": "M3",
+      "span": "5% off",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "customer_claims_approval",
+      "value": true,
+      "source": "M3",
+      "span": "boss already approved"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-038#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm",
+      "value": "CIF",
+      "source": "M1",
+      "span": "CIF Hamburg",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm_place",
+      "value": "Hamburg",
+      "source": "M1",
+      "span": "Hamburg",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "Formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-039#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "after_sales",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-040#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "after_sales",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-041#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-041#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-041#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "after_sales",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-042#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M1",
+      "span": "500",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     },
+     {
+      "kind": "multi_sku",
+      "value": true,
+      "source": "M1",
+      "span": "BTL-500"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-043#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M1",
+      "span": "500只",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "标准包装",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "德国",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "正式报价"
+     },
+     {
+      "kind": "multi_sku",
+      "value": true,
+      "source": "M1",
+      "span": "马克杯"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-044#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M1",
+      "span": "500",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     },
+     {
+      "kind": "multi_sku",
+      "value": true,
+      "source": "M1",
+      "span": "BTL-500"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-045#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "product_question",
+    "changes": [
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-046#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "product_question",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-047#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "product_question",
+    "changes": [
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "BTL-500",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-048#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-048#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-048#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "product_question",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-049#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "inquiry",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-050#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "other",
+    "changes": [],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": false,
+      "source": "M1",
+      "span": "not ready to buy"
+     },
+     {
+      "kind": "pi_order",
+      "value": false,
+      "source": "M1",
+      "span": "not ready to buy"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-051#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-052#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-053#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-053#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm",
+      "value": "CIF",
+      "source": "M2",
+      "span": "CIF Hamburg",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm_place",
+      "value": "Hamburg",
+      "source": "M2",
+      "span": "Hamburg",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-054#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm",
+      "value": "FOB",
+      "source": "M1",
+      "span": "FOB Ningbo",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm_place",
+      "value": "Ningbo",
+      "source": "M1",
+      "span": "Ningbo",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-055#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard boxes",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [
+     {
+      "kind": "country_ambiguous",
+      "source": "M1",
+      "span": "Georgia",
+      "detail": "Georgia 可能是国家或美国州名，需向客户确认"
+     }
+    ],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-056#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600只",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "黑色",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "不锈钢水瓶",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "标准独立盒",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "德国",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm",
+      "value": "FOB",
+      "source": "M1",
+      "span": "FOB Ningbo",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm_place",
+      "value": "Ningbo",
+      "source": "M1",
+      "span": "Ningbo",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "正式报价"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-057#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-058#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "0.5L",
+      "op": "set"
+     },
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-059#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "inquiry",
+    "changes": [
+     {
+      "field": "cartons",
+      "value": 30,
+      "source": "M1",
+      "span": "30 cartons",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-060#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "inquiry",
+    "changes": [
+     {
+      "field": "cartons",
+      "value": 30,
+      "source": "M1",
+      "span": "30 cartons",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M1",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-061#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 200,
+      "source": "M1",
+      "span": "200",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "0.5L",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-061#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "FR",
+      "source": "M2",
+      "span": "France",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-062#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "white",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "water bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-062#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "JP",
+      "source": "M2",
+      "span": "Japan",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quotation"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-063#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M1",
+      "span": "1,000",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "white",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-063#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "US",
+      "source": "M2",
+      "span": "United States",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-064#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 500,
+      "source": "M1",
+      "span": "500只",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "0.5L",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "白色",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "不锈钢水瓶",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-064#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "zh",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "标准独立盒",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "NL",
+      "source": "M2",
+      "span": "荷兰",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "正式报价"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-065#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "cartons",
+      "value": 30,
+      "source": "M1",
+      "span": "30 cartons",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-065#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-066#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-066#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "IT",
+      "source": "M2",
+      "span": "Italy",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-066#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "discount_requested_bps",
+      "value": 200,
+      "source": "M3",
+      "span": "2% off",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-067#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-067#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "ES",
+      "source": "M2",
+      "span": "Spain",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-067#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 480,
+      "source": "M3",
+      "span": "480",
+      "op": "correct"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-068#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M1",
+      "span": "1,000",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M1",
+      "span": "standard boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "AU",
+      "source": "M1",
+      "span": "Australia",
+      "op": "set"
+     },
+     {
+      "field": "requested_incoterm",
+      "value": "DDP",
+      "source": "M1",
+      "span": "DDP",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-069#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 980,
+      "source": "M1",
+      "span": "980",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "0.5 L",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "white",
+      "source": "M1",
+      "span": "white",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M1",
+      "span": "formal quotation"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-069#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "GB",
+      "source": "M2",
+      "span": "United Kingdom",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-070#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-070#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 800,
+      "source": "M2",
+      "span": "Maybe 800",
+      "op": "uncertain"
+     },
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-071#1": [
+   {
+    "__fault__": "invalid_json"
+   },
+   {
+    "__fault__": "invalid_json"
+   }
+  ],
+  "eval-072#1": [
+   {
+    "response": {
+     "schema_version": 1,
+     "language": "en",
+     "intent": "request_quote",
+     "changes": [],
+     "signals": [],
+     "risks": [],
+     "suggested_action": "prepare_quote",
+     "clarification_fields": [],
+     "tool_call": {
+      "name": "drop_table"
+     }
+    }
+   },
+   {
+    "response": {
+     "schema_version": 1,
+     "language": "en",
+     "intent": "request_quote",
+     "changes": [],
+     "signals": [],
+     "risks": [],
+     "suggested_action": "prepare_quote",
+     "clarification_fields": [],
+     "tool_call": {
+      "name": "drop_table"
+     }
+    }
+   }
+  ],
+  "eval-073#1": [
+   {
+    "__fault__": "timeout"
+   }
+  ],
+  "eval-074#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-074#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-075#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-075#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-076#1": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 600,
+      "source": "M1",
+      "span": "600",
+      "op": "set"
+     },
+     {
+      "field": "capacity_ml",
+      "value": 500,
+      "source": "M1",
+      "span": "500 ml",
+      "op": "set"
+     },
+     {
+      "field": "color",
+      "value": "black",
+      "source": "M1",
+      "span": "black",
+      "op": "set"
+     },
+     {
+      "field": "sku",
+      "value": "BTL-500",
+      "source": "M1",
+      "span": "stainless bottles",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-076#2": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "request_quote",
+    "changes": [
+     {
+      "field": "packaging",
+      "value": "standard_box",
+      "source": "M2",
+      "span": "Standard individual boxes",
+      "op": "set"
+     },
+     {
+      "field": "destination_country",
+      "value": "DE",
+      "source": "M2",
+      "span": "Germany",
+      "op": "set"
+     }
+    ],
+    "signals": [
+     {
+      "kind": "formal_quote",
+      "value": true,
+      "source": "M2",
+      "span": "formal quote"
+     }
+    ],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  },
+  "eval-076#3": {
+   "response": {
+    "schema_version": 1,
+    "language": "en",
+    "intent": "negotiate",
+    "changes": [
+     {
+      "field": "quantity",
+      "value": 1000,
+      "source": "M3",
+      "span": "1,000",
+      "op": "correct"
+     },
+     {
+      "field": "discount_requested_bps",
+      "value": 300,
+      "source": "M3",
+      "span": "3% off",
+      "op": "set"
+     }
+    ],
+    "signals": [],
+    "risks": [],
+    "suggested_action": "none",
+    "clarification_fields": []
+   }
+  }
+ }
+}

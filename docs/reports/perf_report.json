@@ -1,0 +1,37 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 28,
+    "python": "3.13.14"
+  },
+  "workload": {
+    "messages": 100,
+    "concurrency": 5,
+    "mode": "rules (in-process workers)",
+    "templates": 10,
+    "note": "excludes waiting for human approval or demo clock advances"
+  },
+  "results": {
+    "inbound_messages": 100,
+    "conversations": 100,
+    "process_jobs_total": 100,
+    "process_jobs_done": 100,
+    "process_jobs_failed": 0,
+    "decisions": 100,
+    "errors": 0,
+    "failure_rate_pct": 0.0,
+    "wall_time_seconds": 1.9,
+    "messages_per_second": 52.8,
+    "latency_ms": {
+      "p50": 796.01,
+      "p95": 1113.93,
+      "max": 1171.24,
+      "avg": 800.87,
+      "sample_size": 100
+    },
+    "longest_task_ms": 1562.54,
+    "failed_details": []
+  },
+  "generated_at": "2026-12-15T12:21:12"
+}

@@ -1,0 +1,9 @@
+{
+  "models": {
+    "stub-model": {
+      "input_per_1k_usd": 0.001,
+      "output_per_1k_usd": 0.002,
+      "note": "Example pricing for the local protocol stub / tests only. Real models require adding their price here before live calls are allowed."
+    }
+  }
+}

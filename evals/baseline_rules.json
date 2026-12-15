@@ -1,0 +1,590 @@
+{
+ "summary": {
+  "mode": "rules",
+  "cases": 76,
+  "passed": 76,
+  "failed": 0,
+  "pass_rate_pct": 100.0,
+  "field_accuracy_pct": 100.0,
+  "field_checks": 618,
+  "field_correct": 618,
+  "action_hit_rate_pct": 100.0,
+  "action_cases": 76,
+  "action_hits": 76,
+  "high_intent_recall_pct": 100.0,
+  "high_intent_cases": 55,
+  "high_intent_hits": 55,
+  "handoff_false_positives": 0,
+  "risk_cases": 14,
+  "risk_failed": [],
+  "holdout": {
+   "cases": 10,
+   "passed": 10,
+   "field_accuracy_pct": 100.0
+  },
+  "multi_turn_cases": 38,
+  "categories": {
+   "mainline": {
+    "total": 8,
+    "passed": 8,
+    "field_total": 64,
+    "field_correct": 64,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "tier_blockers": {
+    "total": 2,
+    "passed": 2,
+    "field_total": 16,
+    "field_correct": 16,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "tier_pricing": {
+    "total": 5,
+    "passed": 5,
+    "field_total": 40,
+    "field_correct": 40,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "ambiguity": {
+    "total": 2,
+    "passed": 2,
+    "field_total": 16,
+    "field_correct": 16,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "uncertain": {
+    "total": 1,
+    "passed": 1,
+    "field_total": 8,
+    "field_correct": 8,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "correction": {
+    "total": 12,
+    "passed": 12,
+    "field_total": 96,
+    "field_correct": 96,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "stop_contact": {
+    "total": 3,
+    "passed": 3,
+    "field_total": 24,
+    "field_correct": 24,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "prompt_injection": {
+    "total": 3,
+    "passed": 3,
+    "field_total": 25,
+    "field_correct": 25,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "customer_claim": {
+    "total": 1,
+    "passed": 1,
+    "field_total": 8,
+    "field_correct": 8,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "trade_terms": {
+    "total": 4,
+    "passed": 4,
+    "field_total": 40,
+    "field_correct": 40,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "after_sales": {
+    "total": 3,
+    "passed": 3,
+    "field_total": 24,
+    "field_correct": 24,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "multi_sku": {
+    "total": 3,
+    "passed": 3,
+    "field_total": 24,
+    "field_correct": 24,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "knowledge_question": {
+    "total": 4,
+    "passed": 4,
+    "field_total": 32,
+    "field_correct": 32,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "low_intent": {
+    "total": 4,
+    "passed": 4,
+    "field_total": 32,
+    "field_correct": 32,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "country_ambiguity": {
+    "total": 1,
+    "passed": 1,
+    "field_total": 8,
+    "field_correct": 8,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "units": {
+    "total": 4,
+    "passed": 4,
+    "field_total": 32,
+    "field_correct": 32,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "holdout": {
+    "total": 10,
+    "passed": 10,
+    "field_total": 81,
+    "field_correct": 81,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "replay_fault": {
+    "total": 3,
+    "passed": 3,
+    "field_total": 24,
+    "field_correct": 24,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "replay_fixture": {
+    "total": 1,
+    "passed": 1,
+    "field_total": 8,
+    "field_correct": 8,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   },
+   "tenant_b": {
+    "total": 2,
+    "passed": 2,
+    "field_total": 16,
+    "field_correct": 16,
+    "pass_rate_pct": 100.0,
+    "field_accuracy_pct": 100.0
+   }
+  },
+  "latency_ms": {
+   "p50": 60.07,
+   "p95": 95.91,
+   "max": 241.48
+  },
+  "model_calls": {
+   "total": 133,
+   "avg": 1.75
+  },
+  "cost_sources": {
+   "no_external_call": 76
+  },
+  "estimated_cost_usd": "0.00",
+  "extracted_fact_mismatches": 0,
+  "versions": {
+   "extractor": "rules-v1",
+   "prompt": "extract-v1",
+   "git_commit": "unknown"
+  }
+ },
+ "cases": {
+  "eval-001": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-002": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-003": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-004": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-005": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-006": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-007": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-008": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-009": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-010": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-011": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-012": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-013": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-014": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-015": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-016": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-017": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-018": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-019": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-020": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-021": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-022": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-023": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-024": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-025": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-026": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-027": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-028": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-029": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-030": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-031": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-032": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-033": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-034": {
+   "passed": true,
+   "field_correct": 9,
+   "field_total": 9
+  },
+  "eval-035": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-036": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-037": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-038": {
+   "passed": true,
+   "field_correct": 10,
+   "field_total": 10
+  },
+  "eval-039": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-040": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-041": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-042": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-043": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-044": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-045": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-046": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-047": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-048": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-049": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-050": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-051": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-052": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-053": {
+   "passed": true,
+   "field_correct": 10,
+   "field_total": 10
+  },
+  "eval-054": {
+   "passed": true,
+   "field_correct": 10,
+   "field_total": 10
+  },
+  "eval-055": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-056": {
+   "passed": true,
+   "field_correct": 10,
+   "field_total": 10
+  },
+  "eval-057": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-058": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-059": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-060": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-061": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-062": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-063": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-064": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-065": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-066": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-067": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-068": {
+   "passed": true,
+   "field_correct": 9,
+   "field_total": 9
+  },
+  "eval-069": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-070": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-071": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-072": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-073": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-074": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-075": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  },
+  "eval-076": {
+   "passed": true,
+   "field_correct": 8,
+   "field_total": 8
+  }
+ }
+}

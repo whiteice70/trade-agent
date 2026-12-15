@@ -1,0 +1,79 @@
+{
+  "responses": {
+    "657ccdeff62f6a36": {
+      "response": {
+        "schema_version": 1,
+        "language": "en",
+        "intent": "request_quote",
+        "changes": [
+          {
+            "field": "quantity",
+            "value": 600,
+            "source": "M1",
+            "span": "600",
+            "op": "set"
+          },
+          {
+            "field": "capacity_ml",
+            "value": 500,
+            "source": "M1",
+            "span": "500 ml",
+            "op": "set"
+          },
+          {
+            "field": "color",
+            "value": "black",
+            "source": "M1",
+            "span": "black",
+            "op": "set"
+          },
+          {
+            "field": "sku",
+            "value": "BTL-500",
+            "source": "M1",
+            "span": "stainless bottles",
+            "op": "set"
+          }
+        ],
+        "signals": [],
+        "risks": [],
+        "suggested_action": "prepare_quote",
+        "clarification_fields": []
+      }
+    },
+    "92327e288c62fb34": {
+      "response": {
+        "schema_version": 1,
+        "language": "en",
+        "intent": "request_quote",
+        "changes": [
+          {
+            "field": "packaging",
+            "value": "standard_box",
+            "source": "M1",
+            "span": "Standard individual boxes",
+            "op": "set"
+          },
+          {
+            "field": "destination_country",
+            "value": "DE",
+            "source": "M1",
+            "span": "Germany",
+            "op": "set"
+          }
+        ],
+        "signals": [
+          {
+            "kind": "formal_quote",
+            "value": true,
+            "source": "M1",
+            "span": "formal quote"
+          }
+        ],
+        "risks": [],
+        "suggested_action": "prepare_quote",
+        "clarification_fields": []
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "policy_version": "A-v1",
+  "tenant": "tenant-a",
+  "sku": "BTL-500",
+  "currency": "USD",
+  "incoterm": "FOB",
+  "incoterm_place": "Ningbo",
+  "moq_pcs": 100,
+  "standard_box": {
+    "pcs_per_carton": 20,
+    "no_auto_round_up": true
+  },
+  "tiers": [
+    {
+      "min_qty": 100,
+      "max_qty": 499,
+      "unit_price_minor": 480
+    },
+    {
+      "min_qty": 500,
+      "max_qty": 999,
+      "unit_price_minor": 430
+    },
+    {
+      "min_qty": 1000,
+      "max_qty": null,
+      "unit_price_minor": 400
+    }
+  ],
+  "validity": {
+    "days": 7,
+    "expires_at_boundary": "now >= expires_at is expired"
+  },
+  "discount": {
+    "default_bps": 0,
+    "max_bps": 500,
+    "approver_role": "manager",
+    "self_approval": false,
+    "splitting_allowed": false
+  },
+  "exclusions": [
+    "freight",
+    "insurance",
+    "destination duties and taxes"
+  ],
+  "notes": "Authoritative runtime copy is seeded into price_books/price_tiers; this file documents policy A-v1 for review."
+}

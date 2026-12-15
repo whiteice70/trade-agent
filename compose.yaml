@@ -1,0 +1,42 @@
+services:
+  migrate:
+    build: .
+    command: sh -c "python -m app migrate && python -m app seed --dataset trade_demo"
+    environment: &env
+      APP_ENV: demo
+      DATABASE_URL: sqlite:////data/demo.sqlite3
+      MODEL_MODE: rules
+      CLOCK_MODE: demo
+      CHANNEL_MODE: local_sink
+      APPROVAL_REQUIRED: "true"
+      EXTERNAL_CALLS_ENABLED: "false"
+      MAX_EXTERNAL_COST_USD_PER_DAY: "0"
+      LOG_BODY: "false"
+    volumes:
+      - trade_data:/data
+    restart: "no"
+
+  web:
+    build: .
+    command: python -m app serve --host 0.0.0.0 --port 8080 --no-worker
+    environment: *env
+    volumes:
+      - trade_data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    build: .
+    command: python -m app worker
+    environment: *env
+    volumes:
+      - trade_data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  trade_data:

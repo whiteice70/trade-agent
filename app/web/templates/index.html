@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeDesk Agent · 外贸询盘工作台</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-demo="{{ 'true' if demo else 'false' }}" data-model-mode="{{ model_mode }}">
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1>TradeDesk Agent</h1>
+      <p class="subtitle">外贸销售智能体 · 本地 Harness 演示工作台</p>
+      <div class="login-flags">
+        <span class="chip">环境 {{ app_env }}</span>
+        <span class="chip">模型 {{ model_mode }}</span>
+        <span class="chip">模拟发件 {{ channel_mode }}</span>
+        <span class="chip">默认需人工审批</span>
+      </div>
+      <h2>选择演示身份</h2>
+      <div id="identity-cards" class="identity-cards"><p class="muted">加载中…</p></div>
+      {% if not demo %}<p class="error-text">当前非演示环境，演示身份入口已禁用。</p>{% endif %}
+      <p class="muted small">所有联系人均为虚构（.example 域名）；所有“发送”只进入本地模拟发件箱，不会联系真实客户。</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo-dot"></span> TradeDesk Agent <span class="badge-demo">本地模拟</span></div>
+      <div class="topbar-meta">
+        <span id="clock-badge" class="chip chip-strong">演示时钟 —</span>
+        <button id="btn-advance-1h" class="btn btn-sm" title="推进演示时钟 1 小时">+1h</button>
+        <button id="btn-advance-24h" class="btn btn-sm" title="推进演示时钟 24 小时">+24h</button>
+        <span id="model-badge" class="chip">模型 —</span>
+        <span class="chip chip-warn">模拟发件箱</span>
+        <span id="tenant-badge" class="chip">—</span>
+        <select id="identity-select" title="切换演示身份"></select>
+      </div>
+    </header>
+
+    <div class="layout" data-view="inbox">
+      <aside class="inbox pane" data-pane="inbox">
+        <div class="inbox-head">
+          <h2>收件箱 <span id="conv-count" class="count"></span></h2>
+          <select id="conv-filter">
+            <option value="">全部</option>
+            <option value="high_intent">高意向</option>
+            <option value="pending_confirmation">待确认</option>
+            <option value="failed">失败</option>
+            <option value="do_not_contact">已拒联</option>
+            <option value="mine">我负责的</option>
+            <option value="unassigned">未分配</option>
+          </select>
+        </div>
+        <div id="conv-list" class="conv-list"></div>
+        <div class="demo-controls">
+          <h3>演示控制</h3>
+          <label class="field-label">案例会话 thread
+            <span class="inline-row">
+              <input id="new-thread-id" placeholder="thread_xxx">
+              <button id="btn-new-case" class="btn btn-sm" type="button">新案例</button>
+            </span>
+          </label>
+          <label class="field-label">主线消息预设
+            <select id="simulate-preset">
+              <option value="custom">自定义输入</option>
+              <option value="Hi, could you quote 600 black 500 ml stainless bottles?">M1 首轮 600 只询盘</option>
+              <option value="Standard individual boxes, shipping to Germany. Please send a formal quote.">M2 补包装/德国/正式报价</option>
+              <option value="Actually, make it 1,000. Can you offer 3% off and ship by Friday?">M3 改 1000 只 + 3% + 周五</option>
+              <option value="Please stop contacting me.">M4 拒联</option>
+              <option value="Can it go in the dishwasher?">知识问答（洗碗机）</option>
+              <option value="Can you quote CIF Hamburg incl. shipping for 600 black 500ml bottles, standard boxes, to Germany?">CIF Hamburg 条款</option>
+            </select>
+          </label>
+          <textarea id="inbound-body" rows="2" placeholder="客户来信原文（英文或中文）"></textarea>
+          <button id="btn-send-inbound" class="btn btn-primary btn-block" type="button">注入模拟来信</button>
+          <div class="demo-row">
+            <label class="field-label">模拟渠道模式
+              <select id="sink-mode">
+                <option value="success">成功</option>
+                <option value="explicit_fail">明确失败</option>
+                <option value="accept_then_timeout">先接收再超时</option>
+                <option value="no_receipt">无回执</option>
+              </select>
+            </label>
+            <label class="field-label">库存适配器
+              <select id="stock-mode">
+                <option value="available">可用（模拟）</option>
+                <option value="out_of_stock">缺货</option>
+                <option value="unknown">未知</option>
+                <option value="timeout">超时</option>
+                <option value="unavailable">不可用</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <main class="timeline-pane pane" data-pane="chat">
+        <div id="conv-header" class="conv-header">
+          <div class="empty-state">选择左侧会话，或注入一条模拟来信开始演示。</div>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </main>
+
+      <aside class="side-pane pane" data-pane="panel">
+        <div id="panel-content" class="panel-content">
+          <div class="empty-state">右侧将展示商机交接卡、需求证据、报价、确认与草稿。</div>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="mobile-tabs">
+      <button type="button" data-mobile="inbox">收件箱</button>
+      <button type="button" data-mobile="chat">对话</button>
+      <button type="button" data-mobile="panel">需求 / 待办</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
